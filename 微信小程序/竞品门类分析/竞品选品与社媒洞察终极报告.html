@@ -1,0 +1,5510 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <title>竞品选品与社媒洞察终极报告</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+        <style>
+            :root {
+                --primary-color: #000000;
+                --text-main: #1a1a1a;
+                --text-secondary: #666666;
+                --bg-body: #fafafa;
+                --bg-card: #ffffff;
+                --border-color: #eaeaea;
+                --accent-blue: #0066cc;
+                --accent-green: #008060;
+                --accent-red: #e00000;
+            }
+
+            body { 
+                background-color: var(--bg-body); 
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                color: var(--text-main);
+                overflow-x: hidden;
+                line-height: 1.6;
+            }
+            
+            /* Sidebar */
+            .sidebar { 
+                position: fixed; top: 0; bottom: 0; left: 0; 
+                padding: 40px 24px; 
+                background-color: var(--bg-card); 
+                width: 280px; 
+                border-right: 1px solid var(--border-color);
+                overflow-y: auto; z-index: 1000; 
+            }
+            .sidebar h5 { 
+                font-size: 13px; font-weight: 600; text-transform: uppercase; 
+                color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 24px; 
+            }
+            .sidebar .nav-link { 
+                font-weight: 500; color: var(--text-main); padding: 10px 16px; 
+                border-radius: 6px; margin-bottom: 4px; font-size: 14px; 
+                transition: all 0.2s ease;
+            }
+            .sidebar .nav-link:hover { background-color: #f5f5f5; }
+            .sidebar .nav-link.text-danger { color: var(--primary-color) !important; font-weight: 600; }
+            
+            /* Main Content */
+            .main-content { margin-left: 280px; padding: 60px 80px; max-width: 1600px; }
+            
+            .category-section { 
+                background: var(--bg-card); padding: 48px; border-radius: 12px; 
+                margin-bottom: 64px; border: 1px solid var(--border-color);
+                box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+            }
+            
+            /* Typography */
+            h1.main-title { font-size: 42px; font-weight: 700; color: var(--text-main); letter-spacing: -1px; margin-bottom: 16px; }
+            .subtitle { color: var(--text-secondary); font-size: 18px; font-weight: 400; }
+            .cat-title { font-weight: 700; color: var(--text-main); font-size: 28px; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); letter-spacing: -0.5px; }
+            
+            /* Boxes & Cards */
+            .insight-box { background: var(--bg-body); border-radius: 8px; padding: 32px; border: 1px solid var(--border-color); }
+            .insight-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: var(--text-main); }
+            
+            .card { border-radius: 8px; border: 1px solid var(--border-color); box-shadow: none; transition: none; overflow: hidden; }
+            .card-header { background-color: var(--bg-card); font-size: 15px; padding: 20px 24px; font-weight: 600; border-bottom: 1px solid var(--border-color); color: var(--text-main); }
+            .card-body { padding: 24px; }
+            
+            .phenom-box, .rec-box { background-color: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color); padding: 24px; margin-bottom: 24px; }
+            .phenom-title, .rec-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); }
+            
+            /* Tables */
+            .table-responsive { border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden; }
+            table { table-layout: fixed; width: 100%; word-wrap: break-word; word-break: break-all; margin-bottom: 0 !important; font-size: 14px; }
+            .table th { background-color: var(--bg-body); font-weight: 600; text-align: left; color: var(--text-secondary); padding: 16px 20px; border-bottom: 1px solid var(--border-color); border-top: none; }
+            .table td { vertical-align: middle; padding: 16px 20px; border-bottom: 1px solid var(--border-color); color: var(--text-main); }
+            .table tbody tr:last-child td { border-bottom: none; }
+            
+            .card-body .table th:nth-child(1), .card-body .table td:nth-child(1) { width: 25%; font-weight: 600; color: var(--text-main); }
+            .card-body .table th:nth-child(2), .card-body .table td:nth-child(2) { width: 50%; color: var(--text-secondary); }
+            .card-body .table th:nth-child(3), .card-body .table td:nth-child(3) { width: 25%; }
+            
+            /* Summary Table */
+            .summary-table { table-layout: auto; border: none; }
+            .summary-table th, .summary-table td { text-align: left !important; white-space: nowrap; }
+            .summary-table th { background-color: var(--bg-card); color: var(--text-secondary); }
+            .summary-table th:nth-child(1), .summary-table td:nth-child(1) { font-weight: 600; color: var(--text-main); }
+            
+            /* Badges / Labels */
+            .badge { padding: 4px 8px; font-weight: 500; border-radius: 4px; font-size: 12px; background-color: #f0f0f0; color: #333; border: 1px solid #e0e0e0; }
+            .rec-tag { display: inline-block; padding: 6px 12px; font-weight: 500; border-radius: 4px; font-size: 13px; background-color: #374151; color: #ffffff; margin-right: 8px; margin-bottom: 4px; }
+            .label-why, .label-how { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 4px; margin-right: 8px; }
+            .label-why { background-color: #f5f5f5; color: var(--text-main); border: 1px solid var(--border-color); }
+            .label-how { background-color: #f5f5f5; color: var(--text-main); border: 1px solid var(--border-color); }
+            
+            /* Chart Box */
+            .chart-box { width: 100%; overflow: hidden; }
+            
+            /* Utility */
+            .text-muted { color: var(--text-secondary) !important; }
+        </style>
+    </head>
+    <body>
+        <nav class="sidebar">
+            <h5>导航目录</h5>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link text-danger" href="#global-overview">执行摘要</a></li>
+                <li class="nav-item"><hr class="my-3" style="border-color: var(--border-color); opacity: 1;"></li>
+                <li class="nav-item"><a class="nav-link" href="#cat-AI服务">AI服务</a></li><li class="nav-item"><a class="nav-link" href="#cat-兴趣交友">兴趣交友</a></li><li class="nav-item"><a class="nav-link" href="#cat-咨询文娱">咨询文娱</a></li><li class="nav-item"><a class="nav-link" href="#cat-效率与工具">效率与工具</a></li><li class="nav-item"><a class="nav-link" href="#cat-教育教学">教育教学</a></li><li class="nav-item"><a class="nav-link" href="#cat-生活服务">生活服务</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="mb-5 pb-4 border-bottom" style="border-color: var(--border-color) !important;">
+                <h1 class="main-title">微信小程序 6 大门类商业选品与内容洞察</h1>
+                <p class="subtitle mt-2">独立开发避坑指南及社媒洞察深度报告</p>
+            </div>
+            
+            
+    <div class="category-section" id="global-overview">
+        <h2 class="cat-title">01. 执行摘要 / Executive Summary</h2>
+        
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-5">
+                <div class="insight-box h-100">
+                    <h4 class="insight-title">全局商业定调</h4>
+                    <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 24px;">基于对 <strong>6801</strong> 款小程序的深度拆解与量化分析，核心宏观结论如下：</p>
+                    <ul class="mb-0" style="padding-left: 20px; color: var(--text-main);">
+                        <li class="mb-3"><strong>绝对红海区 (需避让)</strong>：气泡集中在右下角 (总数大且独立开发者占比极低)，表明大厂与企业矩阵已建立流量壁垒，入场成本过高。</li>
+                        <li class="mb-3"><strong>长尾机会区 (小微友好)</strong>：气泡分布在左上角/中上部，表明尽管存在竞争，但独立开发者/小团队异常活跃，长尾痛点仍具挖掘价值。</li>
+                        <li><strong>核心破局点</strong>：在巨头垄断格局下，避免"大而全"的平台级应用，寻找"跨界边缘标签"与"极致单点体验"。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="chart-box bg-white p-3 border rounded h-100"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="ac09ba6dc4974c6c93de0f049901b9a5" class="chart-container" style="width:100%; height:400px; "></div>
+    <script>
+        var chart_ac09ba6dc4974c6c93de0f049901b9a5 = echarts.init(
+            document.getElementById('ac09ba6dc4974c6c93de0f049901b9a5'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_ac09ba6dc4974c6c93de0f049901b9a5 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "scatter",
+            "name": "\u5404\u95e8\u7c7b\u5b9a\u4f4d",
+            "symbolSize": 10,
+            "data": [
+                {
+                    "name": "\u751f\u6d3b\u670d\u52a1",
+                    "value": 0.001,
+                    "symbolKeepAspect": false
+                },
+                {
+                    "name": "\u5174\u8da3\u4ea4\u53cb",
+                    "value": 0.005,
+                    "symbolKeepAspect": false
+                },
+                {
+                    "name": "\u6548\u7387\u4e0e\u5de5\u5177",
+                    "value": 0.013,
+                    "symbolKeepAspect": false
+                },
+                {
+                    "name": "\u6559\u80b2\u6559\u5b66",
+                    "value": 0.003,
+                    "symbolKeepAspect": false
+                },
+                {
+                    "name": "\u54a8\u8be2\u6587\u5a31",
+                    "value": 0.003,
+                    "symbolKeepAspect": false
+                },
+                {
+                    "name": "AI\u670d\u52a1",
+                    "value": 0.0,
+                    "symbolKeepAspect": false
+                }
+            ],
+            "label": {
+                "show": true,
+                "position": "right",
+                "color": "#333",
+                "margin": 8,
+                "fontSize": 12,
+                "fontWeight": "bold",
+                "formatter": "{b}",
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "silent": false
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u5404\u95e8\u7c7b\u5b9a\u4f4d"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "type": "value",
+            "name": "\u4ea7\u54c1\u603b\u6570 (\u8d8a\u9760\u53f3\u8d8a\u7ea2\u6d77)",
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                2932,
+                1065,
+                1063,
+                957,
+                758,
+                26
+            ]
+        }
+    ],
+    "yAxis": [
+        {
+            "type": "value",
+            "name": "\u72ec\u7acb\u5f00\u53d1\u5360\u6bd4 (\u8d8a\u9760\u4e0a\u8d8a\u53cb\u597d)",
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "\u5168\u5c40\u7ea2\u6d77/\u84dd\u6d77\u4e0e\u5c0f\u5fae\u53cb\u597d\u5ea6\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_ac09ba6dc4974c6c93de0f049901b9a5.setOption(option_ac09ba6dc4974c6c93de0f049901b9a5);
+            window.addEventListener('resize', function(){
+                chart_ac09ba6dc4974c6c93de0f049901b9a5.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+            </div>
+        </div>
+        
+        <div class="row align-items-center border rounded p-4 bg-white mt-4">
+            <h4 class="mb-4 insight-title">门类大盘数据概览</h4>
+            <div class="col-md-5">
+                <div class="chart-box"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="16e9ab337913457ba8e1e775f470a38f" class="chart-container" style="width:100%; height:350px; "></div>
+    <script>
+        var chart_16e9ab337913457ba8e1e775f470a38f = echarts.init(
+            document.getElementById('16e9ab337913457ba8e1e775f470a38f'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_16e9ab337913457ba8e1e775f470a38f = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "pie",
+            "colorBy": "data",
+            "legendHoverLink": true,
+            "selectedMode": false,
+            "selectedOffset": 10,
+            "clockwise": true,
+            "startAngle": 90,
+            "minAngle": 0,
+            "minShowLabelAngle": 0,
+            "avoidLabelOverlap": true,
+            "stillShowZeroSum": true,
+            "percentPrecision": 2,
+            "showEmptyCircle": true,
+            "emptyCircleStyle": {
+                "color": "lightgray",
+                "borderColor": "#000",
+                "borderWidth": 0,
+                "borderType": "solid",
+                "borderDashOffset": 0,
+                "borderCap": "butt",
+                "borderJoin": "bevel",
+                "borderMiterLimit": 10,
+                "opacity": 1
+            },
+            "data": [
+                {
+                    "name": "\u751f\u6d3b\u670d\u52a1",
+                    "value": 2932
+                },
+                {
+                    "name": "\u5174\u8da3\u4ea4\u53cb",
+                    "value": 1065
+                },
+                {
+                    "name": "\u6548\u7387\u4e0e\u5de5\u5177",
+                    "value": 1063
+                },
+                {
+                    "name": "\u6559\u80b2\u6559\u5b66",
+                    "value": 957
+                },
+                {
+                    "name": "\u54a8\u8be2\u6587\u5a31",
+                    "value": 758
+                },
+                {
+                    "name": "AI\u670d\u52a1",
+                    "value": 26
+                }
+            ],
+            "radius": [
+                "40%",
+                "70%"
+            ],
+            "center": [
+                "50%",
+                "50%"
+            ],
+            "label": {
+                "show": true,
+                "margin": 8,
+                "formatter": "{b}: {c} ({d}%)",
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "labelLine": {
+                "show": true,
+                "showAbove": false,
+                "length": 15,
+                "length2": 15,
+                "smooth": false,
+                "minTurnAngle": 90,
+                "maxSurfaceAngle": 90
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u751f\u6d3b\u670d\u52a1",
+                "\u5174\u8da3\u4ea4\u53cb",
+                "\u6548\u7387\u4e0e\u5de5\u5177",
+                "\u6559\u80b2\u6559\u5b66",
+                "\u54a8\u8be2\u6587\u5a31",
+                "AI\u670d\u52a1"
+            ],
+            "selected": {},
+            "show": true,
+            "left": "2%",
+            "top": "15%",
+            "orient": "vertical",
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5404\u95e8\u7c7b\u4f53\u91cf\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_16e9ab337913457ba8e1e775f470a38f.setOption(option_16e9ab337913457ba8e1e775f470a38f);
+            window.addEventListener('resize', function(){
+                chart_16e9ab337913457ba8e1e775f470a38f.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+            </div>
+            <div class="col-md-7">
+                <div class="table-responsive" style="border: none;">
+                    <table border="1" class="dataframe table table-hover table-bordered text-center align-middle summary-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>大类</th>
+      <th>总数量</th>
+      <th>占比</th>
+      <th>独立占比</th>
+      <th>巨头占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>生活服务</td>
+      <td>2932</td>
+      <td>43.1%</td>
+      <td>0.1%</td>
+      <td>15.0%</td>
+    </tr>
+    <tr>
+      <td>兴趣交友</td>
+      <td>1065</td>
+      <td>15.7%</td>
+      <td>0.5%</td>
+      <td>29.3%</td>
+    </tr>
+    <tr>
+      <td>效率与工具</td>
+      <td>1063</td>
+      <td>15.6%</td>
+      <td>1.3%</td>
+      <td>20.1%</td>
+    </tr>
+    <tr>
+      <td>教育教学</td>
+      <td>957</td>
+      <td>14.1%</td>
+      <td>0.3%</td>
+      <td>23.7%</td>
+    </tr>
+    <tr>
+      <td>咨询文娱</td>
+      <td>758</td>
+      <td>11.1%</td>
+      <td>0.3%</td>
+      <td>21.8%</td>
+    </tr>
+    <tr>
+      <td>AI服务</td>
+      <td>26</td>
+      <td>0.4%</td>
+      <td>0.0%</td>
+      <td>30.8%</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+            
+    <div class="category-section" id="cat-AI服务">
+        <h2 class="cat-title">【AI服务】深度洞察</h2>
+        
+    <div class="insight-box mt-4 mb-5">
+        <h4 class="insight-title">【AI服务】行业现状与破局指南</h4>
+        <ul class="mb-0" style="padding-left: 20px;">
+            <li class="mb-2"><strong>大盘基数</strong>：本门类共计 <strong>26</strong> 款产品样本。</li>
+            <li class="mb-2"><strong>巨头生态</strong>：大厂主要聚焦在 <span class="badge">...</span> <span class='badge'>简历</span> <span class='badge'>智能</span> 等宏大叙事与基础服务，构建流量壁垒。</li>
+            <li class="mb-2"><strong>独立切入点</strong>：存活的独立开发者多主打 <span class="badge" style="background-color:#e6f4ea; color:#008060; border-color:#008060;">无</span> 等具体高频痛点。</li>
+            <li class="mb-2"><span style="color: var(--accent-red); font-weight: 600;">防坑红线</span>：避免搭建宽泛的平台型应用，不要在首屏心智上与大厂正面交锋。</li>
+            <li><span style="color: var(--accent-blue); font-weight: 600;">边缘机会</span>：门类内存在 <span class="badge" style="background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;">AI问答</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>AI绘画</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>AI换脸</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>婚恋</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>短视频</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>问答</span> 的跨界产品，此类细分长尾赛道巨头覆盖意愿低，具有挖掘价值。</li>
+        </ul>
+    </div>
+    
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">词云分布：巨头策略 vs 独立玩家</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded mb-3 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="c11fa3f4234a46df89696d7985e44d7f" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_c11fa3f4234a46df89696d7985e44d7f = echarts.init(
+            document.getElementById('c11fa3f4234a46df89696d7985e44d7f'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_c11fa3f4234a46df89696d7985e44d7f = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5c0f\u5fae/\u72ec\u7acb\u73a9\u5bb6 \u5207\u5165\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_c11fa3f4234a46df89696d7985e44d7f.setOption(option_c11fa3f4234a46df89696d7985e44d7f);
+            window.addEventListener('resize', function(){
+                chart_c11fa3f4234a46df89696d7985e44d7f.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                        <div class="bg-white border rounded p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="75efd470563743328be403499d48f97a" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_75efd470563743328be403499d48f97a = echarts.init(
+            document.getElementById('75efd470563743328be403499d48f97a'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_75efd470563743328be403499d48f97a = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.0705761942895522,
+                    "textStyle": {
+                        "color": "rgb(8,74,101)"
+                    }
+                },
+                {
+                    "name": "\u7b80\u5386",
+                    "value": 0.5951553444328359,
+                    "textStyle": {
+                        "color": "rgb(37,81,129)"
+                    }
+                },
+                {
+                    "name": "\u667a\u80fd",
+                    "value": 0.42747213685791047,
+                    "textStyle": {
+                        "color": "rgb(16,68,24)"
+                    }
+                },
+                {
+                    "name": "AI",
+                    "value": 0.35685873142985075,
+                    "textStyle": {
+                        "color": "rgb(107,5,21)"
+                    }
+                },
+                {
+                    "name": "\u6a21\u578b",
+                    "value": 0.3048404747462687,
+                    "textStyle": {
+                        "color": "rgb(24,137,2)"
+                    }
+                },
+                {
+                    "name": "\u82f1\u53cc\u8bed",
+                    "value": 0.19712732046865672,
+                    "textStyle": {
+                        "color": "rgb(74,79,138)"
+                    }
+                },
+                {
+                    "name": "\u8303\u6587",
+                    "value": 0.18345133939552238,
+                    "textStyle": {
+                        "color": "rgb(158,78,128)"
+                    }
+                },
+                {
+                    "name": "\u6df7\u5143\u5927",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(127,153,41)"
+                    }
+                },
+                {
+                    "name": "Bot",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(67,46,72)"
+                    }
+                },
+                {
+                    "name": "Kimi",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(84,114,81)"
+                    }
+                },
+                {
+                    "name": "\u6697\u9762",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(88,43,137)"
+                    }
+                },
+                {
+                    "name": "Moonshot",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(77,126,85)"
+                    }
+                },
+                {
+                    "name": "\u79d8\u5854",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(37,160,72)"
+                    }
+                },
+                {
+                    "name": "\u667a\u8c31",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(34,18,100)"
+                    }
+                },
+                {
+                    "name": "\u6e05\u8a00",
+                    "value": 0.17842936571492538,
+                    "textStyle": {
+                        "color": "rgb(47,110,13)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5de8\u5934/\u5927\u5382 \u5784\u65ad\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_75efd470563743328be403499d48f97a.setOption(option_75efd470563743328be403499d48f97a);
+            window.addEventListener('resize', function(){
+                chart_75efd470563743328be403499d48f97a.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Top 标签分布：主流与蓝海挖掘</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded h-100 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="e4454a667a8842c7a3f2b85d288f323e" class="chart-container" style="width:100%; height:560px; "></div>
+    <script>
+        var chart_e4454a667a8842c7a3f2b85d288f323e = echarts.init(
+            document.getElementById('e4454a667a8842c7a3f2b85d288f323e'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_e4454a667a8842c7a3f2b85d288f323e = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u4ea7\u54c1\u6570",
+            "legendHoverLink": true,
+            "data": [
+                1,
+                1,
+                1,
+                2,
+                3,
+                18
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u4ea7\u54c1\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u95ee\u7b54",
+                "\u77ed\u89c6\u9891",
+                "\u5a5a\u604b",
+                "AI\u6362\u8138",
+                "AI\u7ed8\u753b",
+                "AI\u95ee\u7b54"
+            ]
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "Top 10 \u6807\u7b7e\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_e4454a667a8842c7a3f2b85d288f323e.setOption(option_e4454a667a8842c7a3f2b85d288f323e);
+            window.addEventListener('resize', function(){
+                chart_e4454a667a8842c7a3f2b85d288f323e.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-red);">
+                    <div class="card-header border-bottom-0 pb-0">巨头避让名录 (高流量壁垒)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>避让原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>腾讯文档简历助手</td>
+      <td>简历模板、简历范文、简历制作、简历美化、简...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>讯飞绘文</td>
+      <td>致力为内容运营工作者打造一个专业、安全可人...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>智谱清言</td>
+      <td>智谱清言基于中英双语大模型GLM开发，智能...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>秘塔AI搜索</td>
+      <td>秘塔AI搜索，没有广告，直达结果</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>元宝</td>
+      <td>腾讯混元大模型多模态对话Bot产品，可以回答...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-blue);">
+                    <div class="card-header border-bottom-0 pb-0">独立玩家高分案例 (对标借鉴)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>对标价值</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h4 class="insight-title mt-5 pt-3">现象颗粒度与社媒洞察</h4>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">AI能力的生活化与玄学化变现</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：独立玩家不卷大模型，而是将 AI 包装成极具实用性或情绪价值的单点功能（如帮写小红书文案、AI玄学算命），直接向非技术人群变现。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>AI写作星火</strong>：<span class='text-muted'>量子AI快速写作生成器，写报告、写文案、写论...</span></li><li><strong>AI写作神器</strong>：<span class='text-muted'>高质量AI写作工具助手，能为您快速生成高...</span></li><li><strong>小AI绘画</strong>：<span class='text-muted'>midjourney,ai绘画,ideogram,画画,mj,midjourn...</span></li></ul>
+            </div>
+        </div>
+        
+        
+        <h4 class="insight-title mt-5 pt-3">独立开发赛道推荐策略</h4>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">AI 玄学与心理抚慰</h5>
+            <div class="mb-3"><span class='rec-tag'>算命</span><span class='rec-tag'>塔罗</span><span class='rec-tag'>解梦</span><span class='rec-tag'>运势</span><span class='rec-tag'>夸夸</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">直接卖大模型能力（如对话、写作）打不过大厂。但把大模型包装成“算命先生”或“心理树洞”，受众广，变现直接。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">做重包装，做轻技术。Prompt 不需要多复杂，关键是UI要玄幻/治愈，流程要有仪式感（比如先抽卡、再等待几秒播放动画，最后出结果）。</span>
+            </div>
+        </div>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">傻瓜式的特定场景“填空机”</h5>
+            <div class="mb-3"><span class='rec-tag'>小红书文案</span><span class='rec-tag'>检讨书</span><span class='rec-tag'>高情商回复</span><span class='rec-tag'>朋友圈生成</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">大众用户根本不想学 prompt。他们只需要解决当下的一个具体麻烦。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">藏起对话框。给用户几个下拉菜单或输入框（如：卖什么产品？有啥特点？什么语气？），一键生成特定格式的内容。把AI完全工具化。</span>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="category-section" id="cat-兴趣交友">
+        <h2 class="cat-title">【兴趣交友】深度洞察</h2>
+        
+    <div class="insight-box mt-4 mb-5">
+        <h4 class="insight-title">【兴趣交友】行业现状与破局指南</h4>
+        <ul class="mb-0" style="padding-left: 20px;">
+            <li class="mb-2"><strong>大盘基数</strong>：本门类共计 <strong>1065</strong> 款产品样本。</li>
+            <li class="mb-2"><strong>巨头生态</strong>：大厂主要聚焦在 <span class="badge">...</span> <span class='badge'>相亲</span> <span class='badge'>婚恋</span> 等宏大叙事与基础服务，构建流量壁垒。</li>
+            <li class="mb-2"><strong>独立切入点</strong>：存活的独立开发者多主打 <span class="badge" style="background-color:#e6f4ea; color:#008060; border-color:#008060;">...</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>水印</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>免费</span> 等具体高频痛点。</li>
+            <li class="mb-2"><span style="color: var(--accent-red); font-weight: 600;">防坑红线</span>：避免搭建宽泛的平台型应用，不要在首屏心智上与大厂正面交锋。</li>
+            <li><span style="color: var(--accent-blue); font-weight: 600;">边缘机会</span>：门类内存在 <span class="badge" style="background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;">校园服务</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>技术服务</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>品牌自营</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>AI绘画</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>景区旅游</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>公益</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>数码</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>金融</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>餐饮</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>百货</span> 的跨界产品，此类细分长尾赛道巨头覆盖意愿低，具有挖掘价值。</li>
+        </ul>
+    </div>
+    
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">词云分布：巨头策略 vs 独立玩家</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded mb-3 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="33071e6c00c447cf81b8c9f130d963aa" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_33071e6c00c447cf81b8c9f130d963aa = echarts.init(
+            document.getElementById('33071e6c00c447cf81b8c9f130d963aa'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_33071e6c00c447cf81b8c9f130d963aa = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.1663187807707316,
+                    "textStyle": {
+                        "color": "rgb(59,37,73)"
+                    }
+                },
+                {
+                    "name": "\u6c34\u5370",
+                    "value": 0.8016760004487804,
+                    "textStyle": {
+                        "color": "rgb(80,120,92)"
+                    }
+                },
+                {
+                    "name": "\u514d\u8d39",
+                    "value": 0.5247840760163415,
+                    "textStyle": {
+                        "color": "rgb(19,114,68)"
+                    }
+                },
+                {
+                    "name": "\u5de5\u5177",
+                    "value": 0.44761855870536593,
+                    "textStyle": {
+                        "color": "rgb(29,111,96)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u5e7f\u544a",
+                    "value": 0.33904091834146344,
+                    "textStyle": {
+                        "color": "rgb(120,140,63)"
+                    }
+                },
+                {
+                    "name": "\u5c0f\u6606",
+                    "value": 0.32213488954634145,
+                    "textStyle": {
+                        "color": "rgb(143,70,32)"
+                    }
+                },
+                {
+                    "name": "\u6167\u4f01\u67e5",
+                    "value": 0.2915796951926829,
+                    "textStyle": {
+                        "color": "rgb(131,2,128)"
+                    }
+                },
+                {
+                    "name": "\u80cc\u8c03",
+                    "value": 0.2915796951926829,
+                    "textStyle": {
+                        "color": "rgb(134,151,77)"
+                    }
+                },
+                {
+                    "name": "23",
+                    "value": 0.2915796951926829,
+                    "textStyle": {
+                        "color": "rgb(69,26,125)"
+                    }
+                },
+                {
+                    "name": "\u7fa4\u6536",
+                    "value": 0.2915796951926829,
+                    "textStyle": {
+                        "color": "rgb(148,119,57)"
+                    }
+                },
+                {
+                    "name": "\u795e\u6bcd",
+                    "value": 0.2915796951926829,
+                    "textStyle": {
+                        "color": "rgb(57,44,115)"
+                    }
+                },
+                {
+                    "name": "\u66fe\u7528\u540d",
+                    "value": 0.27141680316341465,
+                    "textStyle": {
+                        "color": "rgb(26,153,68)"
+                    }
+                },
+                {
+                    "name": "\u5f00\u53d1",
+                    "value": 0.2696045387243903,
+                    "textStyle": {
+                        "color": "rgb(67,62,17)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f\u5458",
+                    "value": 0.26256544965853656,
+                    "textStyle": {
+                        "color": "rgb(137,49,14)"
+                    }
+                },
+                {
+                    "name": "\u5728\u6821\u751f",
+                    "value": 0.2615274102829268,
+                    "textStyle": {
+                        "color": "rgb(68,11,119)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5c0f\u5fae/\u72ec\u7acb\u73a9\u5bb6 \u5207\u5165\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_33071e6c00c447cf81b8c9f130d963aa.setOption(option_33071e6c00c447cf81b8c9f130d963aa);
+            window.addEventListener('resize', function(){
+                chart_33071e6c00c447cf81b8c9f130d963aa.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                        <div class="bg-white border rounded p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="ea1e4cdfd29e4128ba50805e3baf74da" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_ea1e4cdfd29e4128ba50805e3baf74da = echarts.init(
+            document.getElementById('ea1e4cdfd29e4128ba50805e3baf74da'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_ea1e4cdfd29e4128ba50805e3baf74da = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 0.9966632047576205,
+                    "textStyle": {
+                        "color": "rgb(18,154,102)"
+                    }
+                },
+                {
+                    "name": "\u76f8\u4eb2",
+                    "value": 0.4298478965693443,
+                    "textStyle": {
+                        "color": "rgb(149,91,66)"
+                    }
+                },
+                {
+                    "name": "\u5a5a\u604b",
+                    "value": 0.32273857632583586,
+                    "textStyle": {
+                        "color": "rgb(54,22,157)"
+                    }
+                },
+                {
+                    "name": "\u4ea4\u53cb\u5e73\u53f0",
+                    "value": 0.18351757493912288,
+                    "textStyle": {
+                        "color": "rgb(60,91,105)"
+                    }
+                },
+                {
+                    "name": "\u672c\u5730",
+                    "value": 0.1644664067462527,
+                    "textStyle": {
+                        "color": "rgb(101,9,81)"
+                    }
+                },
+                {
+                    "name": "\u771f\u5b9e",
+                    "value": 0.13023856088723404,
+                    "textStyle": {
+                        "color": "rgb(0,154,90)"
+                    }
+                },
+                {
+                    "name": "\u8131\u5355",
+                    "value": 0.1297738547861485,
+                    "textStyle": {
+                        "color": "rgb(153,33,159)"
+                    }
+                },
+                {
+                    "name": "\u5355\u8eab",
+                    "value": 0.11496531268006947,
+                    "textStyle": {
+                        "color": "rgb(65,60,128)"
+                    }
+                },
+                {
+                    "name": "\u670d\u52a1\u5e73\u53f0",
+                    "value": 0.10496260101259228,
+                    "textStyle": {
+                        "color": "rgb(103,82,22)"
+                    }
+                },
+                {
+                    "name": "\u4ea4\u53cb",
+                    "value": 0.10223780639748155,
+                    "textStyle": {
+                        "color": "rgb(107,4,1)"
+                    }
+                },
+                {
+                    "name": "\u65d7\u4e0b",
+                    "value": 0.07471536582528876,
+                    "textStyle": {
+                        "color": "rgb(151,60,84)"
+                    }
+                },
+                {
+                    "name": "\u5b98\u65b9",
+                    "value": 0.061101431819366045,
+                    "textStyle": {
+                        "color": "rgb(134,107,85)"
+                    }
+                },
+                {
+                    "name": "\u9ad8\u54c1\u8d28",
+                    "value": 0.05735422208705168,
+                    "textStyle": {
+                        "color": "rgb(71,37,18)"
+                    }
+                },
+                {
+                    "name": "\u4f18\u8d28",
+                    "value": 0.05555962738990881,
+                    "textStyle": {
+                        "color": "rgb(8,123,135)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f",
+                    "value": 0.049496600450360397,
+                    "textStyle": {
+                        "color": "rgb(105,68,11)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5de8\u5934/\u5927\u5382 \u5784\u65ad\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_ea1e4cdfd29e4128ba50805e3baf74da.setOption(option_ea1e4cdfd29e4128ba50805e3baf74da);
+            window.addEventListener('resize', function(){
+                chart_ea1e4cdfd29e4128ba50805e3baf74da.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Top 标签分布：主流与蓝海挖掘</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded h-100 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="a4b22b0eadfc43b88157d65ebad9983a" class="chart-container" style="width:100%; height:560px; "></div>
+    <script>
+        var chart_a4b22b0eadfc43b88157d65ebad9983a = echarts.init(
+            document.getElementById('a4b22b0eadfc43b88157d65ebad9983a'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_a4b22b0eadfc43b88157d65ebad9983a = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u4ea7\u54c1\u6570",
+            "legendHoverLink": true,
+            "data": [
+                9,
+                14,
+                19,
+                20,
+                53,
+                71,
+                75,
+                104,
+                112,
+                422
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u4ea7\u54c1\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u95ee\u7b54",
+                "\u8d44\u8baf",
+                "\u6559\u80b2",
+                "\u5546\u5bb6\u81ea\u8425",
+                "\u7b14\u8bb0",
+                "\u672c\u5730\u751f\u6d3b",
+                "\u5546\u4e1a\u670d\u52a1",
+                "\u793e\u4ea4",
+                "\u8bba\u575b",
+                "\u5a5a\u604b"
+            ]
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "Top 10 \u6807\u7b7e\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_a4b22b0eadfc43b88157d65ebad9983a.setOption(option_a4b22b0eadfc43b88157d65ebad9983a);
+            window.addEventListener('resize', function(){
+                chart_a4b22b0eadfc43b88157d65ebad9983a.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-red);">
+                    <div class="card-header border-bottom-0 pb-0">巨头避让名录 (高流量壁垒)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>避让原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>快消圈</td>
+      <td>快消圈--快消品行业众包服务平台！</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>盐城小红娘猪猪</td>
+      <td>盐城优质的脱单平台，找小红娘脱单~</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>雪梨缘</td>
+      <td>雪梨缘——海外永居精英第一婚恋平台</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>竹邻</td>
+      <td>国内首个邻里社交与社区闲置资源交易平台。</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>置翠</td>
+      <td>闲置翡翠珠宝回收、翡翠寄售回流交易平台</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-blue);">
+                    <div class="card-header border-bottom-0 pb-0">独立玩家高分案例 (对标借鉴)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>对标价值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>小猫加油</td>
+      <td>曾用名“神母一点通”，程序员父亲独立开发,全...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>坤坤去水印视频提取下载神器</td>
+      <td>去水印，去水印免费工具，小昆去水印，视频提...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>慧企评</td>
+      <td>原名《慧企查》求职背调查询小工具，为你提供...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>群讨论助手</td>
+      <td>超简洁免费实用小工具，群讨论、群辩论、群收...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>鲸语校园</td>
+      <td>23级在校生自主开发,持续更新,纯绿色免费无广告</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h4 class="insight-title mt-5 pt-3">现象颗粒度与社媒洞察</h4>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">婚恋相亲的高度阶层化与代际介入</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：婚恋市场早已不是泛泛的“交友”，而是极度细分的阶层匹配（限定985/体制内）甚至代际介入（专供父母帮找）。这反映了相亲市场的极度现实与焦虑。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>丹霞小红娘｜张掖相亲婚恋平台</strong>：<span class='text-muted'>张掖本地真实靠谱相亲婚恋服务平台，专注于张...</span></li><li><strong>黄冈相亲网｜甄配婚恋</strong>：<span class='text-muted'>甄配婚介·黄冈相亲网，黄冈本地实名婚恋大平...</span></li><li><strong>牵橙婚恋｜轻奢婚恋交友平台</strong>：<span class='text-muted'>牵橙婚恋相亲平台为同城单身、离异提供相亲、...</span></li></ul>
+            </div>
+        </div>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">“按需社交”的搭子文化</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：年轻人拒绝沉重的长期社交关系，转向“按需社交”。只为特定活动找功能性陪伴，这背后是都市年轻人的孤独感与低社交能量。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>咕哇找搭子同城兴趣交友约会社交</strong>：<span class='text-muted'>实名制同城靠谱找搭子神器！剧本杀玩游戏搭子...</span></li><li><strong>陪伴玩｜找附近同城聊天交友搭子</strong>：<span class='text-muted'>找同城附近聊天交友陪玩旅行CP搭子、漂流瓶...</span></li><li><strong>搭子星球｜找搭子处cp</strong>：<span class='text-muted'>搭子星球-同城找搭子，陌生人交友，蹲周末搭...</span></li></ul>
+            </div>
+        </div>
+        
+        
+        <h4 class="insight-title mt-5 pt-3">独立开发赛道推荐策略</h4>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">“工具属性”大于“社交属性”的拼单/搭子</h5>
+            <div class="mb-3"><span class='rec-tag'>搭子</span><span class='rec-tag'>拼车</span><span class='rec-tag'>找人</span><span class='rec-tag'>AA</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">做泛社交必死，用户没有动力留在你的平台上聊天。但如果以“共同完成一件事/省钱”为目的，社交门槛会大幅降低。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">找极度细分的场景（如：仅限某商圈的打羽毛球搭子、某视频网站会员拼单）。不要做聊天室，做“需求发布与匹配”的布告栏，用完即走，靠极简体验取胜。</span>
+            </div>
+        </div>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">极度垂直的小众人群圈子</h5>
+            <div class="mb-3"><span class='rec-tag'>小众爱好</span><span class='rec-tag'>MBTI</span><span class='rec-tag'>特定职业</span><span class='rec-tag'>同城宠物</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">巨头无法为每一个几万人的小圈子定制功能。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">体验差异化。比如专为“I人”设计的低压力交友（每天只能匹配1人，不露脸），或者纯粹基于某款冷门游戏的组队。切入点越小越好。</span>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="category-section" id="cat-咨询文娱">
+        <h2 class="cat-title">【咨询文娱】深度洞察</h2>
+        
+    <div class="insight-box mt-4 mb-5">
+        <h4 class="insight-title">【咨询文娱】行业现状与破局指南</h4>
+        <ul class="mb-0" style="padding-left: 20px;">
+            <li class="mb-2"><strong>大盘基数</strong>：本门类共计 <strong>758</strong> 款产品样本。</li>
+            <li class="mb-2"><strong>巨头生态</strong>：大厂主要聚焦在 <span class="badge">...</span> <span class='badge'>官方</span> <span class='badge'>程序</span> 等宏大叙事与基础服务，构建流量壁垒。</li>
+            <li class="mb-2"><strong>独立切入点</strong>：存活的独立开发者多主打 <span class="badge" style="background-color:#e6f4ea; color:#008060; border-color:#008060;">...</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>正版</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>萤火虫</span> 等具体高频痛点。</li>
+            <li class="mb-2"><span style="color: var(--accent-red); font-weight: 600;">防坑红线</span>：避免搭建宽泛的平台型应用，不要在首屏心智上与大厂正面交锋。</li>
+            <li><span style="color: var(--accent-blue); font-weight: 600;">边缘机会</span>：门类内存在 <span class="badge" style="background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;">AI绘画</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>数码3C</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>房地产</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>音像</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>婚恋</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>票务</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>运动</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>盲盒</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>首饰</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>金融</span> 的跨界产品，此类细分长尾赛道巨头覆盖意愿低，具有挖掘价值。</li>
+        </ul>
+    </div>
+    
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">词云分布：巨头策略 vs 独立玩家</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded mb-3 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="3f56b8bb53864028b74b66bf4d54ae06" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_3f56b8bb53864028b74b66bf4d54ae06 = echarts.init(
+            document.getElementById('3f56b8bb53864028b74b66bf4d54ae06'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_3f56b8bb53864028b74b66bf4d54ae06 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 0.9962306252416666,
+                    "textStyle": {
+                        "color": "rgb(137,95,52)"
+                    }
+                },
+                {
+                    "name": "\u6b63\u7248",
+                    "value": 0.8670141742083333,
+                    "textStyle": {
+                        "color": "rgb(109,62,133)"
+                    }
+                },
+                {
+                    "name": "\u8424\u706b\u866b",
+                    "value": 0.8229438301033333,
+                    "textStyle": {
+                        "color": "rgb(104,65,51)"
+                    }
+                },
+                {
+                    "name": "\u4e13\u6ce8",
+                    "value": 0.6622861931408334,
+                    "textStyle": {
+                        "color": "rgb(118,91,120)"
+                    }
+                },
+                {
+                    "name": "\u8212\u9002",
+                    "value": 0.6408397979125,
+                    "textStyle": {
+                        "color": "rgb(100,141,96)"
+                    }
+                },
+                {
+                    "name": "\u81f4\u529b\u4e8e",
+                    "value": 0.6006128319758334,
+                    "textStyle": {
+                        "color": "rgb(100,154,111)"
+                    }
+                },
+                {
+                    "name": "\u5de5\u5177",
+                    "value": 0.50978780297,
+                    "textStyle": {
+                        "color": "rgb(145,70,85)"
+                    }
+                },
+                {
+                    "name": "\u9605\u8bfb",
+                    "value": 0.48929754978,
+                    "textStyle": {
+                        "color": "rgb(73,156,138)"
+                    }
+                },
+                {
+                    "name": "\u62e5\u6709",
+                    "value": 0.4522863623408333,
+                    "textStyle": {
+                        "color": "rgb(84,24,107)"
+                    }
+                },
+                {
+                    "name": "\u5185\u5bb9",
+                    "value": 0.42785694791083334,
+                    "textStyle": {
+                        "color": "rgb(160,154,57)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5c0f\u5fae/\u72ec\u7acb\u73a9\u5bb6 \u5207\u5165\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_3f56b8bb53864028b74b66bf4d54ae06.setOption(option_3f56b8bb53864028b74b66bf4d54ae06);
+            window.addEventListener('resize', function(){
+                chart_3f56b8bb53864028b74b66bf4d54ae06.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                        <div class="bg-white border rounded p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="15245b9023584493a4a0b3c99239478e" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_15245b9023584493a4a0b3c99239478e = echarts.init(
+            document.getElementById('15245b9023584493a4a0b3c99239478e'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_15245b9023584493a4a0b3c99239478e = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.014401366225456,
+                    "textStyle": {
+                        "color": "rgb(9,66,101)"
+                    }
+                },
+                {
+                    "name": "\u5b98\u65b9",
+                    "value": 0.3068760056066614,
+                    "textStyle": {
+                        "color": "rgb(82,109,73)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f",
+                    "value": 0.17577202746062648,
+                    "textStyle": {
+                        "color": "rgb(48,99,16)"
+                    }
+                },
+                {
+                    "name": "\u793e\u533a",
+                    "value": 0.11533453357915148,
+                    "textStyle": {
+                        "color": "rgb(44,100,133)"
+                    }
+                },
+                {
+                    "name": "\u670d\u52a1\u5e73\u53f0",
+                    "value": 0.08786074449682792,
+                    "textStyle": {
+                        "color": "rgb(51,138,109)"
+                    }
+                },
+                {
+                    "name": "\u6e38\u620f",
+                    "value": 0.07411275522597939,
+                    "textStyle": {
+                        "color": "rgb(27,82,149)"
+                    }
+                },
+                {
+                    "name": "\u8d44\u8baf",
+                    "value": 0.06880895507092784,
+                    "textStyle": {
+                        "color": "rgb(82,70,148)"
+                    }
+                },
+                {
+                    "name": "\u79d1\u6280",
+                    "value": 0.04625118710079302,
+                    "textStyle": {
+                        "color": "rgb(108,90,75)"
+                    }
+                },
+                {
+                    "name": "\u4ea4\u6d41\u5e73\u53f0",
+                    "value": 0.04365704161022998,
+                    "textStyle": {
+                        "color": "rgb(142,93,138)"
+                    }
+                },
+                {
+                    "name": "\u4e2d\u56fd",
+                    "value": 0.043213142236225216,
+                    "textStyle": {
+                        "color": "rgb(109,65,10)"
+                    }
+                },
+                {
+                    "name": "\u624b\u6e38",
+                    "value": 0.037921546400951626,
+                    "textStyle": {
+                        "color": "rgb(115,44,24)"
+                    }
+                },
+                {
+                    "name": "\u738b\u8005",
+                    "value": 0.036702167933505156,
+                    "textStyle": {
+                        "color": "rgb(40,131,112)"
+                    }
+                },
+                {
+                    "name": "\u817e\u8baf",
+                    "value": 0.03606921731657415,
+                    "textStyle": {
+                        "color": "rgb(142,98,159)"
+                    }
+                },
+                {
+                    "name": "\u7f51\u7edc",
+                    "value": 0.03446974058774782,
+                    "textStyle": {
+                        "color": "rgb(97,65,80)"
+                    }
+                },
+                {
+                    "name": "\u4e92\u8054\u7f51",
+                    "value": 0.03388688067068993,
+                    "textStyle": {
+                        "color": "rgb(25,65,5)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5de8\u5934/\u5927\u5382 \u5784\u65ad\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_15245b9023584493a4a0b3c99239478e.setOption(option_15245b9023584493a4a0b3c99239478e);
+            window.addEventListener('resize', function(){
+                chart_15245b9023584493a4a0b3c99239478e.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Top 标签分布：主流与蓝海挖掘</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded h-100 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="7ba40e3203f443e48a0a291e3ce819f2" class="chart-container" style="width:100%; height:560px; "></div>
+    <script>
+        var chart_7ba40e3203f443e48a0a291e3ce819f2 = echarts.init(
+            document.getElementById('7ba40e3203f443e48a0a291e3ce819f2'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_7ba40e3203f443e48a0a291e3ce819f2 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u4ea7\u54c1\u6570",
+            "legendHoverLink": true,
+            "data": [
+                12,
+                14,
+                17,
+                18,
+                20,
+                20,
+                28,
+                81,
+                113,
+                242
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u4ea7\u54c1\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u793e\u4ea4",
+                "\u95ee\u7b54",
+                "\u653f\u52a1",
+                "\u65f6\u653f",
+                "\u6559\u80b2",
+                "\u5546\u4e1a\u670d\u52a1",
+                "\u7b14\u8bb0",
+                "\u8d44\u8baf",
+                "\u8bba\u575b",
+                "\u5c0f\u8bf4"
+            ]
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "Top 10 \u6807\u7b7e\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_7ba40e3203f443e48a0a291e3ce819f2.setOption(option_7ba40e3203f443e48a0a291e3ce819f2);
+            window.addEventListener('resize', function(){
+                chart_7ba40e3203f443e48a0a291e3ce819f2.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-red);">
+                    <div class="card-header border-bottom-0 pb-0">巨头避让名录 (高流量壁垒)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>避让原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>辅料圈</td>
+      <td>鞋服辅料人的供应链平台</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>微兔眼</td>
+      <td>由贵州唯捷众品信息技术有限公司开发，贵州公...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>哔咻找圈子</td>
+      <td>哔咻是一个圈子交友平台，让拥有共同兴趣爱好...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>掌校日记</td>
+      <td>乌兰察布学子生活服务平台。</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>秋秋读文</td>
+      <td>精彩资讯、内容平台</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-blue);">
+                    <div class="card-header border-bottom-0 pb-0">独立玩家高分案例 (对标借鉴)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>对标价值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>萤火虫故事</td>
+      <td>萤火虫小工具</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>福丰来小工具</td>
+      <td>专注正版内容阅读，致力于为用户打造拥有舒适...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h4 class="insight-title mt-5 pt-3">现象颗粒度与社媒洞察</h4>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">不确定时代的玄学与心理抚慰</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：在环境不确定性增加时，用户更愿意为玄学和心理测试买单。看似是娱乐，实则是寻找确定性和情绪抚慰。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>初心心理社区</strong>：<span class='text-muted'>致力于心理学的传播普及，汇集国内外最优质心...</span></li><li><strong>测测</strong>：<span class='text-muted'>星座星图生辰娱乐解读，测测你的I人E人属性及...</span></li><li><strong>扇贝英语词汇量测试</strong>：<span class='text-muted'>扇贝单词出品：提供考研、四六级、高考、雅思...</span></li></ul>
+            </div>
+        </div>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">低门槛的粉丝经济与碎片化吃瓜</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：围绕饭圈、短剧的下沉流量池，内容极度碎片化，主要依靠广告流量变现。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>知识星球</strong>：<span class='text-muted'>知识星球是内容创作者连接铁杆粉丝，运营高品...</span></li><li><strong>消消乐大事件</strong>：<span class='text-muted'>《开心消消乐》官方出品，为粉丝精心打造的资...</span></li><li><strong>火焰小故事</strong>：<span class='text-muted'>小程序提供最优质的的热门短剧，天天上新，劲...</span></li></ul>
+            </div>
+        </div>
+        
+        
+        <h4 class="insight-title mt-5 pt-3">独立开发赛道推荐策略</h4>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">亚文化与小微圈层的内容聚合/工具</h5>
+            <div class="mb-3"><span class='rec-tag'>短剧追踪</span><span class='rec-tag'>小众偶像</span><span class='rec-tag'>特定游戏圈</span><span class='rec-tag'>播客</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">大众文娱被巨头垄断，但细分亚文化圈层（如特定CP粉、某款独立游戏玩家）的工具极其匮乏。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">成为圈内人。用圈内黑话做UI，做该圈子急需的功能（如短剧更新时间表、偶像行程打卡、同人漫展地图），极易获得高忠诚度用户。</span>
+            </div>
+        </div>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">提供“伪陪伴”的极简数字宠物/挂件</h5>
+            <div class="mb-3"><span class='rec-tag'>电子木鱼</span><span class='rec-tag'>桌宠</span><span class='rec-tag'>每日一句</span><span class='rec-tag'>极简习惯</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">用户需要毫无压力的精神寄托。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">不需要复杂的养成系统。可能只是每天登录点击一下听个响声，或者每天推送一句极具共鸣的丧/治愈语录。靠长期陪伴的静默感取胜。</span>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="category-section" id="cat-效率与工具">
+        <h2 class="cat-title">【效率与工具】深度洞察</h2>
+        
+    <div class="insight-box mt-4 mb-5">
+        <h4 class="insight-title">【效率与工具】行业现状与破局指南</h4>
+        <ul class="mb-0" style="padding-left: 20px;">
+            <li class="mb-2"><strong>大盘基数</strong>：本门类共计 <strong>1063</strong> 款产品样本。</li>
+            <li class="mb-2"><strong>巨头生态</strong>：大厂主要聚焦在 <span class="badge">...</span> <span class='badge'>官方</span> <span class='badge'>服务平台</span> 等宏大叙事与基础服务，构建流量壁垒。</li>
+            <li class="mb-2"><strong>独立切入点</strong>：存活的独立开发者多主打 <span class="badge" style="background-color:#e6f4ea; color:#008060; border-color:#008060;">...</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>水印</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>免费</span> 等具体高频痛点。</li>
+            <li class="mb-2"><span style="color: var(--accent-red); font-weight: 600;">防坑红线</span>：避免搭建宽泛的平台型应用，不要在首屏心智上与大厂正面交锋。</li>
+            <li><span style="color: var(--accent-blue); font-weight: 600;">边缘机会</span>：门类内存在 <span class="badge" style="background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;">办公工具</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>电商平台</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>数据分析</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>订货</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>企业管理</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>农业</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>首饰</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>运动户外</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>短视频</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>小说</span> 的跨界产品，此类细分长尾赛道巨头覆盖意愿低，具有挖掘价值。</li>
+        </ul>
+    </div>
+    
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">词云分布：巨头策略 vs 独立玩家</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded mb-3 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="46f32765275448819174a314e80e285a" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_46f32765275448819174a314e80e285a = echarts.init(
+            document.getElementById('46f32765275448819174a314e80e285a'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_46f32765275448819174a314e80e285a = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.1663187807707316,
+                    "textStyle": {
+                        "color": "rgb(71,46,64)"
+                    }
+                },
+                {
+                    "name": "\u6c34\u5370",
+                    "value": 0.8907511116097561,
+                    "textStyle": {
+                        "color": "rgb(78,84,51)"
+                    }
+                },
+                {
+                    "name": "\u514d\u8d39",
+                    "value": 0.7580214431347154,
+                    "textStyle": {
+                        "color": "rgb(121,50,158)"
+                    }
+                },
+                {
+                    "name": "\u5de5\u5177",
+                    "value": 0.6962955357639025,
+                    "textStyle": {
+                        "color": "rgb(45,13,115)"
+                    }
+                },
+                {
+                    "name": "\u62bd\u5956",
+                    "value": 0.24042991180829268,
+                    "textStyle": {
+                        "color": "rgb(159,15,122)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u5e7f\u544a",
+                    "value": 0.22602727889430896,
+                    "textStyle": {
+                        "color": "rgb(0,34,24)"
+                    }
+                },
+                {
+                    "name": "\u6c38\u4e45",
+                    "value": 0.1945468745014634,
+                    "textStyle": {
+                        "color": "rgb(136,99,114)"
+                    }
+                },
+                {
+                    "name": "\u8bc1\u4ef6\u7167",
+                    "value": 0.19438646346178862,
+                    "textStyle": {
+                        "color": "rgb(134,104,24)"
+                    }
+                },
+                {
+                    "name": "ai",
+                    "value": 0.19438646346178862,
+                    "textStyle": {
+                        "color": "rgb(82,14,30)"
+                    }
+                },
+                {
+                    "name": "AI",
+                    "value": 0.19438646346178862,
+                    "textStyle": {
+                        "color": "rgb(69,28,130)"
+                    }
+                },
+                {
+                    "name": "\u6293\u9604",
+                    "value": 0.1843207852764228,
+                    "textStyle": {
+                        "color": "rgb(52,7,81)"
+                    }
+                },
+                {
+                    "name": "\u6587\u6863",
+                    "value": 0.16241714872439023,
+                    "textStyle": {
+                        "color": "rgb(157,141,82)"
+                    }
+                },
+                {
+                    "name": "\u5168\u7f51",
+                    "value": 0.15891940271430893,
+                    "textStyle": {
+                        "color": "rgb(58,144,54)"
+                    }
+                },
+                {
+                    "name": "\u62bd\u7b7e",
+                    "value": 0.14700593898552847,
+                    "textStyle": {
+                        "color": "rgb(69,88,85)"
+                    }
+                },
+                {
+                    "name": "\u89c6\u9891",
+                    "value": 0.13101029650308943,
+                    "textStyle": {
+                        "color": "rgb(125,84,71)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5c0f\u5fae/\u72ec\u7acb\u73a9\u5bb6 \u5207\u5165\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_46f32765275448819174a314e80e285a.setOption(option_46f32765275448819174a314e80e285a);
+            window.addEventListener('resize', function(){
+                chart_46f32765275448819174a314e80e285a.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                        <div class="bg-white border rounded p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="97e45c0d09f64370a15cad9c83a627d9" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_97e45c0d09f64370a15cad9c83a627d9 = echarts.init(
+            document.getElementById('97e45c0d09f64370a15cad9c83a627d9'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_97e45c0d09f64370a15cad9c83a627d9 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.0320662592431655,
+                    "textStyle": {
+                        "color": "rgb(105,150,79)"
+                    }
+                },
+                {
+                    "name": "\u5b98\u65b9",
+                    "value": 0.16872493702637892,
+                    "textStyle": {
+                        "color": "rgb(69,156,29)"
+                    }
+                },
+                {
+                    "name": "\u670d\u52a1\u5e73\u53f0",
+                    "value": 0.13284460289028777,
+                    "textStyle": {
+                        "color": "rgb(16,14,66)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f",
+                    "value": 0.07972968583735612,
+                    "textStyle": {
+                        "color": "rgb(97,134,36)"
+                    }
+                },
+                {
+                    "name": "\u4f01\u4e1a",
+                    "value": 0.07593115440557555,
+                    "textStyle": {
+                        "color": "rgb(153,28,48)"
+                    }
+                },
+                {
+                    "name": "\u667a\u80fd",
+                    "value": 0.06438991270116906,
+                    "textStyle": {
+                        "color": "rgb(43,157,42)"
+                    }
+                },
+                {
+                    "name": "\u817e\u8baf",
+                    "value": 0.05453631059496403,
+                    "textStyle": {
+                        "color": "rgb(147,89,31)"
+                    }
+                },
+                {
+                    "name": "\u79d1\u6280",
+                    "value": 0.05244851342994604,
+                    "textStyle": {
+                        "color": "rgb(47,74,44)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u6b3e",
+                    "value": 0.05053110509372902,
+                    "textStyle": {
+                        "color": "rgb(49,129,68)"
+                    }
+                },
+                {
+                    "name": "\u67e5\u8be2",
+                    "value": 0.04840933779736211,
+                    "textStyle": {
+                        "color": "rgb(78,113,69)"
+                    }
+                },
+                {
+                    "name": "\u667a\u6167",
+                    "value": 0.044315998291366905,
+                    "textStyle": {
+                        "color": "rgb(95,135,76)"
+                    }
+                },
+                {
+                    "name": "\u6253\u5361",
+                    "value": 0.0442130925881295,
+                    "textStyle": {
+                        "color": "rgb(24,120,40)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u7ad9\u5f0f",
+                    "value": 0.042268737283273385,
+                    "textStyle": {
+                        "color": "rgb(54,57,139)"
+                    }
+                },
+                {
+                    "name": "\u7ba1\u7406",
+                    "value": 0.04203477607751799,
+                    "textStyle": {
+                        "color": "rgb(89,11,36)"
+                    }
+                },
+                {
+                    "name": "\u65d7\u4e0b",
+                    "value": 0.04052681488634892,
+                    "textStyle": {
+                        "color": "rgb(155,102,146)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5de8\u5934/\u5927\u5382 \u5784\u65ad\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_97e45c0d09f64370a15cad9c83a627d9.setOption(option_97e45c0d09f64370a15cad9c83a627d9);
+            window.addEventListener('resize', function(){
+                chart_97e45c0d09f64370a15cad9c83a627d9.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Top 标签分布：主流与蓝海挖掘</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded h-100 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="0996b20ac68e417c92f9d1e8bb7b9045" class="chart-container" style="width:100%; height:560px; "></div>
+    <script>
+        var chart_0996b20ac68e417c92f9d1e8bb7b9045 = echarts.init(
+            document.getElementById('0996b20ac68e417c92f9d1e8bb7b9045'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_0996b20ac68e417c92f9d1e8bb7b9045 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u4ea7\u54c1\u6570",
+            "legendHoverLink": true,
+            "data": [
+                10,
+                10,
+                12,
+                12,
+                15,
+                23,
+                25,
+                34,
+                35,
+                400
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u4ea7\u54c1\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u5546\u5bb6\u81ea\u8425",
+                "AI\u7ed8\u753b",
+                "\u653f\u52a1",
+                "\u7b14\u8bb0",
+                "\u8d44\u8baf",
+                "\u5de5\u5177",
+                "1\u4e07+\u4eba\u5728\u7528",
+                "\u6559\u80b2",
+                "AI\u95ee\u7b54",
+                "\u5546\u4e1a\u670d\u52a1"
+            ]
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "Top 10 \u6807\u7b7e\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_0996b20ac68e417c92f9d1e8bb7b9045.setOption(option_0996b20ac68e417c92f9d1e8bb7b9045);
+            window.addEventListener('resize', function(){
+                chart_0996b20ac68e417c92f9d1e8bb7b9045.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-red);">
+                    <div class="card-header border-bottom-0 pb-0">巨头避让名录 (高流量壁垒)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>避让原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>妙硕科技</td>
+      <td>提供摄影拍摄报名预约服务</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>中国移动139邮箱</td>
+      <td>手机号就是邮箱号</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>汽配旺旺SaaS平台</td>
+      <td>帮助汽配门店搭建数字化系统，为门店提供新一...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>伝值守</td>
+      <td>智能生活体验科技喆点云值守，外卖守店两不误</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>拾柴排列五</td>
+      <td>拾柴排列五官方小程序，提供专业工具、资料数...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-blue);">
+                    <div class="card-header border-bottom-0 pb-0">独立玩家高分案例 (对标借鉴)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>对标价值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>抓阄抽签</td>
+      <td>公平公正抓阄抽签小工具,支持抽签、抓阄、分...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>抖轻去水印软件</td>
+      <td>抖轻去水印软件工具，去水印免费工具，视频去...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>直播蜂短视频去水印免费工具</td>
+      <td>直播蜂短视频去水印免费工具，去水印免费工...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>轻助手</td>
+      <td>轻助手|免费工具|去水印|仅限于学习和测试</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>通知小工具</td>
+      <td>快速发起群通知小工具，可查看已读和留言，可...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h4 class="insight-title mt-5 pt-3">现象颗粒度与社媒洞察</h4>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">职场反内卷与职场生存法则</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：效率工具不仅仅是给老板用的，更是打工人的“防身利器”。做去水印、改简历、甚至防迟到提醒，精准切中职场痛点。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>立吉拍照｜水印相机时间地点打卡</strong>：<span class='text-muted'>小编推荐：考勤打卡相机，水印相机，团队...</span></li><li><strong>小明的打卡相机</strong>：<span class='text-muted'>打卡相机；水印相机；工作相机；时间地点水印...</span></li><li><strong>麦考勤</strong>：<span class='text-muted'>麦考勤用于麦当劳员工在线使用小程序打卡</span></li></ul>
+            </div>
+        </div>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">极致微小的单点需求</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：独立开发者最爱的领地，把生活中极小的痛点（如今天吃什么、排班、抽签）做成单点工具。不需要宏大叙事，只要切入足够准。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>抽签随机助手</strong>：<span class='text-muted'>随机抽签抓阄，可快速分组，分工，排顺序，抽...</span></li><li><strong>抽签选人</strong>：<span class='text-muted'>官方助手：抽签小程序，满足随机抽号、抽...</span></li><li><strong>抽签助手</strong>：<span class='text-muted'>经典抽签抓阄工具！轻松满足用户分组、分工、...</span></li></ul>
+            </div>
+        </div>
+        
+        
+        <h4 class="insight-title mt-5 pt-3">独立开发赛道推荐策略</h4>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">针对特定职业的“防身/提效”利器</h5>
+            <div class="mb-3"><span class='rec-tag'>劳动法</span><span class='rec-tag'>复杂排班</span><span class='rec-tag'>特定计算</span><span class='rec-tag'>工时记录</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">通用日历、通用便签已经是红海。但护士的三班倒排班、外卖小哥的复杂薪资计算、打工人的精准打卡记录，缺乏好用的单点工具。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">找细分赛道。深入某一个特定职业的贴吧/群，弄懂他们每天都在算什么、愁什么，做一个一键计算/记录的工具。</span>
+            </div>
+        </div>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">情绪价值拉满的“无用”美学工具</h5>
+            <div class="mb-3"><span class='rec-tag'>决定</span><span class='rec-tag'>随机</span><span class='rec-tag'>抽签</span><span class='rec-tag'>白噪音</span><span class='rec-tag'>倒计时</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">现在的年轻人压力大，很多时候需要的不是效率，而是“帮我做决定”或者“让我喘口气”。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">纯靠视觉和交互体验打差异化。把“抛硬币”、“今天吃什么”做成极具设计感、带治愈动画和音效的微件，很容易在小红书上被自发传播。</span>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="category-section" id="cat-教育教学">
+        <h2 class="cat-title">【教育教学】深度洞察</h2>
+        
+    <div class="insight-box mt-4 mb-5">
+        <h4 class="insight-title">【教育教学】行业现状与破局指南</h4>
+        <ul class="mb-0" style="padding-left: 20px;">
+            <li class="mb-2"><strong>大盘基数</strong>：本门类共计 <strong>957</strong> 款产品样本。</li>
+            <li class="mb-2"><strong>巨头生态</strong>：大厂主要聚焦在 <span class="badge">...</span> <span class='badge'>官方</span> <span class='badge'>教育</span> 等宏大叙事与基础服务，构建流量壁垒。</li>
+            <li class="mb-2"><strong>独立切入点</strong>：存活的独立开发者多主打 <span class="badge" style="background-color:#e6f4ea; color:#008060; border-color:#008060;">...</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>工具</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>行测</span> 等具体高频痛点。</li>
+            <li class="mb-2"><span style="color: var(--accent-red); font-weight: 600;">防坑红线</span>：避免搭建宽泛的平台型应用，不要在首屏心智上与大厂正面交锋。</li>
+            <li><span style="color: var(--accent-blue); font-weight: 600;">边缘机会</span>：门类内存在 <span class="badge" style="background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;">品牌自营</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>外语</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>出行</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>电商平台</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>票务</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>笔记</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>电台</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>时政</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>有声读物</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>玩具</span> 的跨界产品，此类细分长尾赛道巨头覆盖意愿低，具有挖掘价值。</li>
+        </ul>
+    </div>
+    
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">词云分布：巨头策略 vs 独立玩家</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded mb-3 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="146c78013b5545d685d3d71b6902e180" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_146c78013b5545d685d3d71b6902e180 = echarts.init(
+            document.getElementById('146c78013b5545d685d3d71b6902e180'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_146c78013b5545d685d3d71b6902e180 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.1385492859904762,
+                    "textStyle": {
+                        "color": "rgb(119,4,58)"
+                    }
+                },
+                {
+                    "name": "\u5de5\u5177",
+                    "value": 0.5826146319657143,
+                    "textStyle": {
+                        "color": "rgb(134,77,119)"
+                    }
+                },
+                {
+                    "name": "\u884c\u6d4b",
+                    "value": 0.5692746429952381,
+                    "textStyle": {
+                        "color": "rgb(144,25,137)"
+                    }
+                },
+                {
+                    "name": "\u63d0\u4f9b\u65b9\u4fbf",
+                    "value": 0.5032606258,
+                    "textStyle": {
+                        "color": "rgb(66,122,104)"
+                    }
+                },
+                {
+                    "name": "\u7ea2\u9886\u5dfe",
+                    "value": 0.49543667097619043,
+                    "textStyle": {
+                        "color": "rgb(59,43,2)"
+                    }
+                },
+                {
+                    "name": "\u89c6\u9891",
+                    "value": 0.38367301118761904,
+                    "textStyle": {
+                        "color": "rgb(9,77,94)"
+                    }
+                },
+                {
+                    "name": "\u516c\u52a1\u5458",
+                    "value": 0.37882176397,
+                    "textStyle": {
+                        "color": "rgb(132,156,60)"
+                    }
+                },
+                {
+                    "name": "\u8003\u8bd5",
+                    "value": 0.3540253775114286,
+                    "textStyle": {
+                        "color": "rgb(132,158,79)"
+                    }
+                },
+                {
+                    "name": "\u65e8\u5728",
+                    "value": 0.34870553782142855,
+                    "textStyle": {
+                        "color": "rgb(9,139,34)"
+                    }
+                },
+                {
+                    "name": "\u540c\u5b66",
+                    "value": 0.3431483615928571,
+                    "textStyle": {
+                        "color": "rgb(69,97,159)"
+                    }
+                },
+                {
+                    "name": "\u514d\u8d39",
+                    "value": 0.34152614470904763,
+                    "textStyle": {
+                        "color": "rgb(43,42,77)"
+                    }
+                },
+                {
+                    "name": "\u7f51\u53cb",
+                    "value": 0.31507346884666665,
+                    "textStyle": {
+                        "color": "rgb(159,147,91)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f",
+                    "value": 0.301562621262381,
+                    "textStyle": {
+                        "color": "rgb(80,100,82)"
+                    }
+                },
+                {
+                    "name": "\u5f00\u53d1",
+                    "value": 0.26318538304047623,
+                    "textStyle": {
+                        "color": "rgb(111,11,8)"
+                    }
+                },
+                {
+                    "name": "\u4e2a\u4eba",
+                    "value": 0.25610942542238097,
+                    "textStyle": {
+                        "color": "rgb(44,130,109)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5c0f\u5fae/\u72ec\u7acb\u73a9\u5bb6 \u5207\u5165\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_146c78013b5545d685d3d71b6902e180.setOption(option_146c78013b5545d685d3d71b6902e180);
+            window.addEventListener('resize', function(){
+                chart_146c78013b5545d685d3d71b6902e180.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                        <div class="bg-white border rounded p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="3fac73739674468a82ecfd54b262bb12" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_3fac73739674468a82ecfd54b262bb12 = echarts.init(
+            document.getElementById('3fac73739674468a82ecfd54b262bb12'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_3fac73739674468a82ecfd54b262bb12 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 0.9538378326781914,
+                    "textStyle": {
+                        "color": "rgb(73,78,81)"
+                    }
+                },
+                {
+                    "name": "\u5b98\u65b9",
+                    "value": 0.15385679984515366,
+                    "textStyle": {
+                        "color": "rgb(131,53,148)"
+                    }
+                },
+                {
+                    "name": "\u6559\u80b2",
+                    "value": 0.12417288734615839,
+                    "textStyle": {
+                        "color": "rgb(34,29,0)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f",
+                    "value": 0.10854115623450947,
+                    "textStyle": {
+                        "color": "rgb(94,0,47)"
+                    }
+                },
+                {
+                    "name": "\u5b66\u4e60",
+                    "value": 0.10243120242748227,
+                    "textStyle": {
+                        "color": "rgb(81,105,120)"
+                    }
+                },
+                {
+                    "name": "\u670d\u52a1\u5e73\u53f0",
+                    "value": 0.10119658176329788,
+                    "textStyle": {
+                        "color": "rgb(65,25,78)"
+                    }
+                },
+                {
+                    "name": "\u6821\u56ed",
+                    "value": 0.09069573664138299,
+                    "textStyle": {
+                        "color": "rgb(36,106,28)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u7ad9\u5f0f",
+                    "value": 0.06548014114095745,
+                    "textStyle": {
+                        "color": "rgb(119,148,140)"
+                    }
+                },
+                {
+                    "name": "\u79d1\u6280",
+                    "value": 0.055151533743829785,
+                    "textStyle": {
+                        "color": "rgb(144,46,116)"
+                    }
+                },
+                {
+                    "name": "\u8003\u8bd5",
+                    "value": 0.04833325189429079,
+                    "textStyle": {
+                        "color": "rgb(83,82,128)"
+                    }
+                },
+                {
+                    "name": "\u5b66\u751f",
+                    "value": 0.04768672902297872,
+                    "textStyle": {
+                        "color": "rgb(58,20,105)"
+                    }
+                },
+                {
+                    "name": "\u5bb6\u6821",
+                    "value": 0.042392792563475175,
+                    "textStyle": {
+                        "color": "rgb(13,81,84)"
+                    }
+                },
+                {
+                    "name": "AI",
+                    "value": 0.042392792563475175,
+                    "textStyle": {
+                        "color": "rgb(148,29,132)"
+                    }
+                },
+                {
+                    "name": "\u5e7c\u5e08",
+                    "value": 0.04107765263593381,
+                    "textStyle": {
+                        "color": "rgb(152,120,2)"
+                    }
+                },
+                {
+                    "name": "\u62db\u751f",
+                    "value": 0.04081711344165485,
+                    "textStyle": {
+                        "color": "rgb(7,19,29)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5de8\u5934/\u5927\u5382 \u5784\u65ad\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_3fac73739674468a82ecfd54b262bb12.setOption(option_3fac73739674468a82ecfd54b262bb12);
+            window.addEventListener('resize', function(){
+                chart_3fac73739674468a82ecfd54b262bb12.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Top 标签分布：主流与蓝海挖掘</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded h-100 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="044fe81d8875412bacc0cf2768d02cb3" class="chart-container" style="width:100%; height:560px; "></div>
+    <script>
+        var chart_044fe81d8875412bacc0cf2768d02cb3 = echarts.init(
+            document.getElementById('044fe81d8875412bacc0cf2768d02cb3'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_044fe81d8875412bacc0cf2768d02cb3 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u4ea7\u54c1\u6570",
+            "legendHoverLink": true,
+            "data": [
+                4,
+                8,
+                12,
+                14,
+                15,
+                18,
+                20,
+                22,
+                50,
+                596
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u4ea7\u54c1\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "2\u4e07+\u4eba\u5728\u7528",
+                "\u6559\u80b2\u6559\u5b66",
+                "1\u4e07+\u4eba\u5728\u7528",
+                "\u97f3\u50cf",
+                "AI\u95ee\u7b54",
+                "\u8d44\u8baf",
+                "\u5546\u5bb6\u81ea\u8425",
+                "\u653f\u52a1",
+                "\u5546\u4e1a\u670d\u52a1",
+                "\u6559\u80b2"
+            ]
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "Top 10 \u6807\u7b7e\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_044fe81d8875412bacc0cf2768d02cb3.setOption(option_044fe81d8875412bacc0cf2768d02cb3);
+            window.addEventListener('resize', function(){
+                chart_044fe81d8875412bacc0cf2768d02cb3.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-red);">
+                    <div class="card-header border-bottom-0 pb-0">巨头避让名录 (高流量壁垒)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>避让原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>安考汇</td>
+      <td>安考汇【官方】安全生产模拟考试综合性在线学...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>纪念币微商城</td>
+      <td>中国金币特许商城，正规渠道，放心购买</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>橙啦知识交流圈</td>
+      <td>橙啦-年轻人的学习成长平台，改变就橙啦</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>兴趣岛课堂Plus</td>
+      <td>兴趣类学习平台</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>亲小禾</td>
+      <td>亲小禾是厦门亲禾教育科技有限公司旗下的儿童...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-blue);">
+                    <div class="card-header border-bottom-0 pb-0">独立玩家高分案例 (对标借鉴)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>对标价值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>周三课表</td>
+      <td>该小程序为个人开发，旨在为同学们提供方便的...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>行测小助手</td>
+      <td>by网友红领巾。帮助提高行测水平的小工具，包...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>黔进估分</td>
+      <td>免费公务员考试视频及相关小工具</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h4 class="insight-title mt-5 pt-3">现象颗粒度与社媒洞察</h4>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">“终点是上岸”的考证考编狂热</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：大量题库、真题和打卡小程序扎堆在考公考编领域，反映了极大的社会求稳心态和上岸焦虑，用户极其愿意为此类工具付费。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>东奥税务师题库</strong>：<span class='text-muted'>东奥税务师题库为考生提供税务师题库刷题，税...</span></li><li><strong>华图教育上岸宝</strong>：<span class='text-muted'>福建华图人事考试通，提供公务员、事业单位、...</span></li><li><strong>高顿经济师题库</strong>：<span class='text-muted'>提供海量免费题库、资料及课程，包括历年真题...</span></li></ul>
+            </div>
+        </div>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">“既要又要”的少儿启蒙</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：教育内卷严重下沉，但同时家长渴望通过数字化工具实现“甩手育儿”，催生了大量儿童自学与互动工具。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>安琪幼小衔接拼音识字</strong>：<span class='text-muted'>幼儿识字，拼音，数学启蒙，古诗词讲解</span></li><li><strong>帮帮识字家长中心</strong>：<span class='text-muted'>宝贝在帮帮识字App中学习，家长可在帮帮识字...</span></li><li><strong>绘本阅读小助手</strong>：<span class='text-muted'>为绘本馆会员提供服务，功能包括：借还书、会...</span></li></ul>
+            </div>
+        </div>
+        
+        
+        <h4 class="insight-title mt-5 pt-3">独立开发赛道推荐策略</h4>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">冷门考证/小众职业的专属刷题库</h5>
+            <div class="mb-3"><span class='rec-tag'>冷门考证</span><span class='rec-tag'>行业真题</span><span class='rec-tag'>特定资格证</span><span class='rec-tag'>打卡</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">考研、国考等大赛道被粉笔、公考雷达等巨头把持，资源拼不过。但国内有成百上千种冷门资格证（如某种特种设备操作证、地方性编制考试），大厂看不上。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">深耕数据。只要你能搜集整理出最全的冷门题库，配上一个极简无广告的刷题UI，用户极具付费意愿（买断制或订阅制）。</span>
+            </div>
+        </div>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">辅助“甩手家长”的轻量化管理工具</h5>
+            <div class="mb-3"><span class='rec-tag'>儿童计划</span><span class='rec-tag'>积分奖励</span><span class='rec-tag'>习惯养成</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">做内容（儿歌、课程）成本太高，但做“管理工具”成本低。家长极度需要能帮他们“低成本管孩子”的工具。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">产品体验致胜。做精美的儿童行为积分卡、电子小红花。UI必须可爱，交互必须简单，方便家长快速打分，甚至能一键生成战报分享到朋友圈。</span>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="category-section" id="cat-生活服务">
+        <h2 class="cat-title">【生活服务】深度洞察</h2>
+        
+    <div class="insight-box mt-4 mb-5">
+        <h4 class="insight-title">【生活服务】行业现状与破局指南</h4>
+        <ul class="mb-0" style="padding-left: 20px;">
+            <li class="mb-2"><strong>大盘基数</strong>：本门类共计 <strong>2932</strong> 款产品样本。</li>
+            <li class="mb-2"><strong>巨头生态</strong>：大厂主要聚焦在 <span class="badge">...</span> <span class='badge'>官方</span> <span class='badge'>程序</span> 等宏大叙事与基础服务，构建流量壁垒。</li>
+            <li class="mb-2"><strong>独立切入点</strong>：存活的独立开发者多主打 <span class="badge" style="background-color:#e6f4ea; color:#008060; border-color:#008060;">...</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>抽奖</span> <span class='badge' style='background-color:#e6f4ea; color:#008060; border-color:#008060;'>无广告</span> 等具体高频痛点。</li>
+            <li class="mb-2"><span style="color: var(--accent-red); font-weight: 600;">防坑红线</span>：避免搭建宽泛的平台型应用，不要在首屏心智上与大厂正面交锋。</li>
+            <li><span style="color: var(--accent-blue); font-weight: 600;">边缘机会</span>：门类内存在 <span class="badge" style="background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;">首饰</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>购物百货</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>育儿</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>茶饮快餐</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>品牌自营</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>美妆护肤</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>动漫</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>生鲜果蔬</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>问答</span> <span class='badge' style='background-color:#e6f0ff; color:#0066cc; border-color:#0066cc;'>潮玩动漫</span> 的跨界产品，此类细分长尾赛道巨头覆盖意愿低，具有挖掘价值。</li>
+        </ul>
+    </div>
+    
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">词云分布：巨头策略 vs 独立玩家</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded mb-3 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="a63072f96c60467b92979b4ceb495c87" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_a63072f96c60467b92979b4ceb495c87 = echarts.init(
+            document.getElementById('a63072f96c60467b92979b4ceb495c87'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_a63072f96c60467b92979b4ceb495c87 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.1385492859904762,
+                    "textStyle": {
+                        "color": "rgb(159,67,53)"
+                    }
+                },
+                {
+                    "name": "\u62bd\u5956",
+                    "value": 0.9388215603942857,
+                    "textStyle": {
+                        "color": "rgb(32,1,67)"
+                    }
+                },
+                {
+                    "name": "\u65e0\u5e7f\u544a",
+                    "value": 0.661937031047619,
+                    "textStyle": {
+                        "color": "rgb(85,15,25)"
+                    }
+                },
+                {
+                    "name": "\u5de5\u5177",
+                    "value": 0.5826146319657143,
+                    "textStyle": {
+                        "color": "rgb(30,88,85)"
+                    }
+                },
+                {
+                    "name": "\u5386\u662f",
+                    "value": 0.5692746429952381,
+                    "textStyle": {
+                        "color": "rgb(83,157,53)"
+                    }
+                },
+                {
+                    "name": "\u89c1\u95fb",
+                    "value": 0.42978477756047617,
+                    "textStyle": {
+                        "color": "rgb(126,110,59)"
+                    }
+                },
+                {
+                    "name": "\u6c47\u96c6",
+                    "value": 0.37592021392238095,
+                    "textStyle": {
+                        "color": "rgb(68,33,30)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u6b3e",
+                    "value": 0.36487395366380954,
+                    "textStyle": {
+                        "color": "rgb(147,0,39)"
+                    }
+                },
+                {
+                    "name": "\u5206\u4eab",
+                    "value": 0.358853661672381,
+                    "textStyle": {
+                        "color": "rgb(114,131,94)"
+                    }
+                },
+                {
+                    "name": "\u667a\u6167",
+                    "value": 0.35199564357142854,
+                    "textStyle": {
+                        "color": "rgb(70,143,157)"
+                    }
+                },
+                {
+                    "name": "\u5e7f\u544a",
+                    "value": 0.35108189211190477,
+                    "textStyle": {
+                        "color": "rgb(5,87,141)"
+                    }
+                },
+                {
+                    "name": "\u6545\u4e8b",
+                    "value": 0.29144640781285713,
+                    "textStyle": {
+                        "color": "rgb(107,108,66)"
+                    }
+                },
+                {
+                    "name": "\u771f\u7684",
+                    "value": 0.2682734430652381,
+                    "textStyle": {
+                        "color": "rgb(134,114,109)"
+                    }
+                },
+                {
+                    "name": "\u8d22\u7ecf",
+                    "value": 0.26436506922857145,
+                    "textStyle": {
+                        "color": "rgb(147,53,29)"
+                    }
+                },
+                {
+                    "name": "\u91d1\u878d",
+                    "value": 0.2500334928252381,
+                    "textStyle": {
+                        "color": "rgb(49,8,109)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5c0f\u5fae/\u72ec\u7acb\u73a9\u5bb6 \u5207\u5165\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_a63072f96c60467b92979b4ceb495c87.setOption(option_a63072f96c60467b92979b4ceb495c87);
+            window.addEventListener('resize', function(){
+                chart_a63072f96c60467b92979b4ceb495c87.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                        <div class="bg-white border rounded p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="05e74ef40da04cc6b8cabcbb846dd996" class="chart-container" style="width:100%; height:280px; "></div>
+    <script>
+        var chart_05e74ef40da04cc6b8cabcbb846dd996 = echarts.init(
+            document.getElementById('05e74ef40da04cc6b8cabcbb846dd996'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_05e74ef40da04cc6b8cabcbb846dd996 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "wordCloud",
+            "shape": "circle",
+            "rotationRange": [
+                -90,
+                90
+            ],
+            "rotationStep": 45,
+            "girdSize": 20,
+            "sizeRange": [
+                15,
+                60
+            ],
+            "data": [
+                {
+                    "name": "...",
+                    "value": 1.0162089107523495,
+                    "textStyle": {
+                        "color": "rgb(23,61,135)"
+                    }
+                },
+                {
+                    "name": "\u5b98\u65b9",
+                    "value": 0.20848463260281355,
+                    "textStyle": {
+                        "color": "rgb(79,22,82)"
+                    }
+                },
+                {
+                    "name": "\u7a0b\u5e8f",
+                    "value": 0.1364749127053936,
+                    "textStyle": {
+                        "color": "rgb(149,43,76)"
+                    }
+                },
+                {
+                    "name": "\u670d\u52a1\u5e73\u53f0",
+                    "value": 0.10551369917464831,
+                    "textStyle": {
+                        "color": "rgb(70,107,147)"
+                    }
+                },
+                {
+                    "name": "\u5feb\u9012",
+                    "value": 0.06904458627515714,
+                    "textStyle": {
+                        "color": "rgb(8,128,117)"
+                    }
+                },
+                {
+                    "name": "\u5168\u56fd",
+                    "value": 0.05113186985330141,
+                    "textStyle": {
+                        "color": "rgb(41,95,95)"
+                    }
+                },
+                {
+                    "name": "\u56de\u6536",
+                    "value": 0.04890391646016762,
+                    "textStyle": {
+                        "color": "rgb(47,53,75)"
+                    }
+                },
+                {
+                    "name": "\u5145\u503c",
+                    "value": 0.0469920253554325,
+                    "textStyle": {
+                        "color": "rgb(36,18,122)"
+                    }
+                },
+                {
+                    "name": "\u4e0a\u95e8",
+                    "value": 0.040323441980868006,
+                    "textStyle": {
+                        "color": "rgb(59,142,53)"
+                    }
+                },
+                {
+                    "name": "\u7968\u52a1",
+                    "value": 0.03935194973768333,
+                    "textStyle": {
+                        "color": "rgb(111,115,150)"
+                    }
+                },
+                {
+                    "name": "\u4e00\u7ad9\u5f0f",
+                    "value": 0.03919080255058366,
+                    "textStyle": {
+                        "color": "rgb(107,39,42)"
+                    }
+                },
+                {
+                    "name": "\u5728\u7ebf",
+                    "value": 0.0359332106450464,
+                    "textStyle": {
+                        "color": "rgb(109,78,146)"
+                    }
+                },
+                {
+                    "name": "\u81ea\u52a9",
+                    "value": 0.03498998348501646,
+                    "textStyle": {
+                        "color": "rgb(52,42,52)"
+                    }
+                },
+                {
+                    "name": "\u4f01\u4e1a",
+                    "value": 0.03159063293138282,
+                    "textStyle": {
+                        "color": "rgb(3,27,73)"
+                    }
+                },
+                {
+                    "name": "\u65d7\u4e0b",
+                    "value": 0.03126930866962287,
+                    "textStyle": {
+                        "color": "rgb(82,50,90)"
+                    }
+                }
+            ],
+            "drawOutOfBound": false,
+            "textStyle": {
+                "emphasis": {}
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "\u5de8\u5934/\u5927\u5382 \u5784\u65ad\u8bcd\u4e91",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_05e74ef40da04cc6b8cabcbb846dd996.setOption(option_05e74ef40da04cc6b8cabcbb846dd996);
+            window.addEventListener('resize', function(){
+                chart_05e74ef40da04cc6b8cabcbb846dd996.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Top 标签分布：主流与蓝海挖掘</div>
+                    <div class="card-body bg-light p-3">
+                        <div class="bg-white border rounded h-100 p-2"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v6/echarts.min.js"></script>
+
+    
+</head>
+<body >
+    <div id="4fd44b7195dc470880e5d3a69a80d26f" class="chart-container" style="width:100%; height:560px; "></div>
+    <script>
+        var chart_4fd44b7195dc470880e5d3a69a80d26f = echarts.init(
+            document.getElementById('4fd44b7195dc470880e5d3a69a80d26f'), 'white', {renderer: 'canvas', locale: 'ZH'});
+        var option_4fd44b7195dc470880e5d3a69a80d26f = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "series": [
+        {
+            "type": "bar",
+            "name": "\u4ea7\u54c1\u6570",
+            "legendHoverLink": true,
+            "data": [
+                38,
+                40,
+                52,
+                62,
+                76,
+                89,
+                93,
+                245,
+                407,
+                960
+            ],
+            "realtimeSort": false,
+            "showBackground": false,
+            "stackStrategy": "samesign",
+            "cursor": "pointer",
+            "barMinHeight": 0,
+            "barCategoryGap": "20%",
+            "barGap": "30%",
+            "large": false,
+            "largeThreshold": 400,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "clip": true,
+            "zlevel": 0,
+            "z": 2,
+            "label": {
+                "show": true,
+                "position": "right",
+                "margin": 8,
+                "richInheritPlainLabel": true,
+                "valueAnimation": false
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u4ea7\u54c1\u6570"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10,
+            "triggerEvent": false
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "displayTransition": true,
+        "textStyle": {
+            "fontSize": 14,
+            "richInheritPlainLabel": true
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "xAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0
+        }
+    ],
+    "yAxis": [
+        {
+            "show": true,
+            "scale": false,
+            "nameLocation": "end",
+            "nameGap": 15,
+            "nameTruncate": {},
+            "nameMoveOverlap": true,
+            "inverse": false,
+            "offset": 0,
+            "splitNumber": 5,
+            "minInterval": 0,
+            "silent": false,
+            "triggerEvent": false,
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": false
+                }
+            },
+            "animation": true,
+            "animationThreshold": 2000,
+            "animationDuration": 1000,
+            "animationEasing": "cubicOut",
+            "animationDelay": 0,
+            "animationDurationUpdate": 300,
+            "animationEasingUpdate": "cubicOut",
+            "animationDelayUpdate": 0,
+            "data": [
+                "\u6559\u80b2",
+                "\u7269\u6d41\u5feb\u9012",
+                "\u5546\u5bb6\u81ea\u8425",
+                "\u8fd0\u52a8",
+                "\u7968\u52a1",
+                "\u672c\u5730\u751f\u6d3b",
+                "\u8d44\u8baf",
+                "\u5546\u4e1a\u670d\u52a1",
+                "\u77ed\u89c6\u9891",
+                "\u5c0f\u8bf4"
+            ]
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "Top 10 \u6807\u7b7e\u5206\u5e03",
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_4fd44b7195dc470880e5d3a69a80d26f.setOption(option_4fd44b7195dc470880e5d3a69a80d26f);
+            window.addEventListener('resize', function(){
+                chart_4fd44b7195dc470880e5d3a69a80d26f.resize();
+            })
+    </script>
+</body>
+</html>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-red);">
+                    <div class="card-header border-bottom-0 pb-0">巨头避让名录 (高流量壁垒)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>避让原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>中国移动话费自动充值</td>
+      <td>中国移动在线营销服务中心提供的中国移动话费...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>顺寄快递上门取件</td>
+      <td>顺寄快递全国免费上门取件，同城跑腿急送寄包...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>顽岩计算</td>
+      <td>小说阅读平台，用户可在其中阅读小说</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>景天助手之</td>
+      <td>小程序为小说阅读平台，用户可在其中阅读小说</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+    <tr>
+      <td>呗敏靓号</td>
+      <td>一家专业做手机靓号的公司，百万靓号随意选！...</td>
+      <td>带有官方/平台/大厂/聚合等宏大叙事特征</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100" style="border-top: 3px solid var(--accent-blue);">
+                    <div class="card-header border-bottom-0 pb-0">独立玩家高分案例 (对标借鉴)</div>
+                    <div class="card-body pt-3">
+                        <div class="table-responsive border-0">
+                            <table border="1" class="dataframe table mb-0">
+  <thead>
+    <tr style="text-align: right;">
+      <th>名称</th>
+      <th>描述</th>
+      <th>对标价值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>大转盘抽奖工具+</td>
+      <td>完全没有广告的抽奖工具，抽奖无广告，真的一...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>宜夏小工具</td>
+      <td>分享一些故事</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+    <tr>
+      <td>见闻历财经日历</td>
+      <td>见闻历是一款汇集金融智慧的财经小工具。它提...</td>
+      <td>切口小/痛点准/无大厂包袱</td>
+    </tr>
+  </tbody>
+</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h4 class="insight-title mt-5 pt-3">现象颗粒度与社媒洞察</h4>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">下沉市场的“搞钱”与“省钱”刚需</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：经济大环境下，能帮人省钱或赚钱的下沉服务（如废品上门回收、兼职分发）异常活跃，用户对直接的经济利益最敏感。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>58同城 | 招聘兼职家政租房二手车</strong>：<span class='text-muted'>租房买房新房二手房；找工作、兼职全职、招聘...</span></li><li><strong>迈琦回收</strong>：<span class='text-muted'>实时二手手机回收报价，服务手机商家同行，提...</span></li><li><strong>闪回收手机回收</strong>：<span class='text-muted'>专业二手手机回收平台；手机回收、二手手机回...</span></li></ul>
+            </div>
+        </div>
+        
+        <div class="phenom-box">
+            <h5 class="phenom-title">本地生活的“脏活累活”精细化</h5>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;"><strong>现象洞察</strong>：重度依赖 LBS 的服务。虽然脏苦累，但由于刚需高频，依然有大量区域性独立玩家能活得很滋润。</p>
+            <div style="background-color: var(--bg-body); padding: 16px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">代表案例</div>
+                <ul class='mt-2 mb-0'><li><strong>58到家 家政保洁保姆月嫂搬家</strong>：<span class='text-muted'>58到家为58同城官方自营家政平台，含保洁清...</span></li><li><strong>匠多多｜安装维修清洗保洁</strong>：<span class='text-muted'>上门安装|家电维修|水电维修|门窗维修|家电清洗|...</span></li><li><strong>轻喜到家 家政保洁保姆家电清洗</strong>：<span class='text-muted'>为1000万+中高端家庭提供保洁、保姆、家电家...</span></li></ul>
+            </div>
+        </div>
+        
+        
+        <h4 class="insight-title mt-5 pt-3">独立开发赛道推荐策略</h4>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">基于 LBS 的超垂直信息撮合</h5>
+            <div class="mb-3"><span class='rec-tag'>小区互助</span><span class='rec-tag'>附近闲置</span><span class='rec-tag'>宠物找回</span><span class='rec-tag'>特定同城信息</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">58同城太杂太乱，闲鱼不够垂直。特定区域内的高频低客单价需求长期存在。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">前期必须靠人工运营冷启动，比如先只做你所在的那个大型社区。做“帮拿快递”、“顺手扔垃圾”、“小区内闲置交换”的极简信息流。</span>
+            </div>
+        </div>
+        
+        <div class="rec-box">
+            <h5 class="rec-title">针对复杂规则的“精算师”工具</h5>
+            <div class="mb-3"><span class='rec-tag'>省钱</span><span class='rec-tag'>比价</span><span class='rec-tag'>羊毛</span><span class='rec-tag'>凑单计算</span></div>
+            <div class="mb-3">
+                <span class="label-why">逻辑支撑</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">电商平台的满减、不同平台的会员权益越来越复杂，用户算不清楚。</span>
+            </div>
+            <div>
+                <span class="label-how">切入策略</span>
+                <span style="color: var(--text-secondary); font-size: 15px;">算法与工具化。做一个“双11怎么买最便宜”计算器，或者“各家奶茶/咖啡会员卡哪家最划算”的追踪器，直击省钱痛点。</span>
+            </div>
+        </div>
+        
+    </div>
+    
+            
+            <footer class="text-left my-5 pb-4 pt-4 text-muted">
+                <p class="mb-1" style="font-size: 14px;">Data Analysis & Report Engine © 2026</p>
+            </footer>
+        </main>
+    </body>
+    </html>
+    

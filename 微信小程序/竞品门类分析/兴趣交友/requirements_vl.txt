@@ -1,0 +1,5 @@
+# 视觉模型版依赖（extract_miniprogram_vl.py）
+python-dotenv>=1.0.0
+openai>=1.0.0
+pandas>=1.0.0
+openpyxl>=3.0.0

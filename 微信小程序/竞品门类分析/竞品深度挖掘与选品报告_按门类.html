@@ -1,0 +1,1591 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <title>竞品小程序多门类深度挖掘报告</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <style>
+            body { background-color: #f0f2f5; font-family: 'Microsoft YaHei', -apple-system, sans-serif; }
+            .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; padding: 48px 0 0; box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1); background-color: #fff; width: 200px; }
+            .sidebar .nav-link { font-weight: 500; color: #333; padding: 10px 20px; }
+            .sidebar .nav-link:hover { color: #007bff; background-color: #e9ecef; }
+            .main-content { margin-left: 200px; padding: 40px; }
+            .header-banner { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px; border-radius: 10px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+            .category-section { background: #fff; padding: 30px; border-radius: 10px; margin-bottom: 50px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+            .cat-title { border-bottom: 3px solid #007bff; padding-bottom: 10px; margin-bottom: 30px; color: #2c3e50; font-weight: bold; }
+            table th { background-color: #f8f9fa !important; }
+        </style>
+    </head>
+    <body>
+        
+        <!-- 左侧导航 -->
+        <nav class="sidebar">
+            <div class="position-sticky">
+                <h5 class="px-3 text-muted">门类导航</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link text-primary font-weight-bold" href="#global-overview">🌐 全局数据总览</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cat-生活服务">生活服务</a></li><li class="nav-item"><a class="nav-link" href="#cat-兴趣交友">兴趣交友</a></li><li class="nav-item"><a class="nav-link" href="#cat-效率与工具">效率与工具</a></li><li class="nav-item"><a class="nav-link" href="#cat-教育教学">教育教学</a></li><li class="nav-item"><a class="nav-link" href="#cat-咨询文娱">咨询文娱</a></li><li class="nav-item"><a class="nav-link" href="#cat-AI服务">AI服务</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 右侧主内容 -->
+        <main class="main-content">
+            
+            <div class="header-banner">
+                <h1 class="display-5 fw-bold">🚀 竞品小程序深度挖掘报告</h1>
+                <p class="lead">致独立开发者与内容创作者：精准定位赛道机会，提取现象级流量密码。</p>
+            </div>
+            
+            <div class="category-section" id="global-overview">
+                <h2 class="cat-title">🌐 全局数据总览：寻找长尾机会</h2>
+                <p class="text-muted">独立开发占比越高的门类，对个人开发者越友好；总数量决定了赛道的基本盘。</p>
+                <div class="table-responsive">
+                    <table border="1" class="dataframe table table-dark table-striped table-hover text-center">
+  <thead>
+    <tr style="text-align: right;">
+      <th>大类</th>
+      <th>总数量</th>
+      <th>独立开发产品数</th>
+      <th>独立开发占比(%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>生活服务</td>
+      <td>2932</td>
+      <td>1451</td>
+      <td>49.49</td>
+    </tr>
+    <tr>
+      <td>兴趣交友</td>
+      <td>1065</td>
+      <td>266</td>
+      <td>24.98</td>
+    </tr>
+    <tr>
+      <td>效率与工具</td>
+      <td>1063</td>
+      <td>313</td>
+      <td>29.44</td>
+    </tr>
+    <tr>
+      <td>教育教学</td>
+      <td>957</td>
+      <td>291</td>
+      <td>30.41</td>
+    </tr>
+    <tr>
+      <td>咨询文娱</td>
+      <td>758</td>
+      <td>264</td>
+      <td>34.83</td>
+    </tr>
+    <tr>
+      <td>AI服务</td>
+      <td>26</td>
+      <td>3</td>
+      <td>11.54</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+            </div>
+            
+            <!-- 动态生成各门类区块 -->
+            
+    <div class="category-section" id="cat-生活服务">
+        <h2 class="cat-title">📂 门类深度分析：生活服务</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white font-weight-bold">
+                        🔍 细分赛道拥挤度 (红海/蓝海雷达)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">提取高频业务场景，识别热门竞争区与冷门潜力区。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>细分赛道关键词</th>
+      <th>产品数量</th>
+      <th>赛道拥挤度占比</th>
+      <th>独立开发产品数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>...</td>
+      <td>306</td>
+      <td>10.4%</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>网络小说</td>
+      <td>130</td>
+      <td>4.4%</td>
+      <td>130</td>
+    </tr>
+    <tr>
+      <td>传递</td>
+      <td>98</td>
+      <td>3.3%</td>
+      <td>98</td>
+    </tr>
+    <tr>
+      <td>爱看</td>
+      <td>86</td>
+      <td>2.9%</td>
+      <td>86</td>
+    </tr>
+    <tr>
+      <td>本小</td>
+      <td>63</td>
+      <td>2.1%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>宫斗</td>
+      <td>56</td>
+      <td>1.9%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>美好生活</td>
+      <td>36</td>
+      <td>1.2%</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>每日</td>
+      <td>29</td>
+      <td>1.0%</td>
+      <td>27</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-header bg-info text-white font-weight-bold">
+                        🏷️ 高频标签十字路口
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">官方标签分布，洞察该门类的主流定位与跨界打法。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>标签名称</th>
+      <th>产品数量</th>
+      <th>占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>小说</td>
+      <td>960</td>
+      <td>39.4%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>短视频</td>
+      <td>407</td>
+      <td>16.7%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>商业服务</td>
+      <td>245</td>
+      <td>10.1%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>资讯</td>
+      <td>93</td>
+      <td>3.8%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>本地生活</td>
+      <td>89</td>
+      <td>3.7%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>票务</td>
+      <td>76</td>
+      <td>3.1%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>运动</td>
+      <td>62</td>
+      <td>2.5%</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>商家自营</td>
+      <td>52</td>
+      <td>2.1%</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white font-weight-bold">
+                        💡 独立开发者突围案例库
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">排除大厂和企业矩阵，精选疑似个人开发者的切入点和“小而美”定位，直接抄作业。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>切入点 / 一句话定位</th>
+      <th>所属标签</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>开拓备考工具</td>
+      <td>开拓备考工具</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>久雀共享空间+</td>
+      <td>久雀24小时自助棋牌室</td>
+      <td>棋牌</td>
+    </tr>
+    <tr>
+      <td>黄狮快享</td>
+      <td>火爆小说高能来袭！</td>
+      <td>微短剧</td>
+    </tr>
+    <tr>
+      <td>云上工具宝</td>
+      <td>更多好看的小说尽在掌中小说汇！</td>
+      <td>小说</td>
+    </tr>
+    <tr>
+      <td>极光龙三</td>
+      <td>论心读者龙龙龙小程序主要从事是个人视频分享...</td>
+      <td>短视频</td>
+    </tr>
+    <tr>
+      <td>靓心箴言</td>
+      <td>爱生活，爱乐读</td>
+      <td>资讯</td>
+    </tr>
+    <tr>
+      <td>Tipixmak工具</td>
+      <td>好玩的程序！</td>
+      <td>商业服务</td>
+    </tr>
+    <tr>
+      <td>酷阅书盟</td>
+      <td>更多精彩内容尽在文徒书城</td>
+      <td>小说</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white font-weight-bold">
+                        🔥 流量密码与奇葩文案大赏 (社媒素材)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">门类内情绪浓度最高、最会“整活”的文案，直接提炼为小红书/抖音吐槽盘点素材。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped border-danger">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>吸睛/奇葩文案原文</th>
+      <th>情绪标签 / 心理洞察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FT电竞优陪</td>
+      <td>五星级护航！！！值得推荐！！！</td>
+      <td>高情绪浓度</td>
+    </tr>
+    <tr>
+      <td>小年糕福报</td>
+      <td>小年糕！精选视频分享！节日祝福！早安祝福!...</td>
+      <td>高情绪浓度</td>
+    </tr>
+    <tr>
+      <td>年糕精选美文</td>
+      <td>小年糕！精选视频分享！节日祝福！早安祝福!...</td>
+      <td>高情绪浓度</td>
+    </tr>
+    <tr>
+      <td>挖票生活</td>
+      <td>挖票网备用小程序！！！</td>
+      <td>高情绪浓度</td>
+    </tr>
+    <tr>
+      <td>小年糕福气</td>
+      <td>祝福视频精选！小年糕！精选视频分享！节日祝...</td>
+      <td>高情绪浓度</td>
+    </tr>
+    <tr>
+      <td>胶布电竞</td>
+      <td>胶布电竞欢迎各位老板！！！</td>
+      <td>高情绪浓度</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section" id="cat-兴趣交友">
+        <h2 class="cat-title">📂 门类深度分析：兴趣交友</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white font-weight-bold">
+                        🔍 细分赛道拥挤度 (红海/蓝海雷达)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">提取高频业务场景，识别热门竞争区与冷门潜力区。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>细分赛道关键词</th>
+      <th>产品数量</th>
+      <th>赛道拥挤度占比</th>
+      <th>独立开发产品数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>...</td>
+      <td>149</td>
+      <td>14.0%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>相亲</td>
+      <td>31</td>
+      <td>2.9%</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>脱单</td>
+      <td>28</td>
+      <td>2.6%</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>交友平台</td>
+      <td>27</td>
+      <td>2.5%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>漂流瓶</td>
+      <td>22</td>
+      <td>2.1%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>婚恋</td>
+      <td>20</td>
+      <td>1.9%</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>交友</td>
+      <td>19</td>
+      <td>1.8%</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>搭子</td>
+      <td>12</td>
+      <td>1.1%</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-header bg-info text-white font-weight-bold">
+                        🏷️ 高频标签十字路口
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">官方标签分布，洞察该门类的主流定位与跨界打法。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>标签名称</th>
+      <th>产品数量</th>
+      <th>占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>婚恋</td>
+      <td>422</td>
+      <td>43.9%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>论坛</td>
+      <td>112</td>
+      <td>11.6%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>社交</td>
+      <td>104</td>
+      <td>10.8%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>商业服务</td>
+      <td>75</td>
+      <td>7.8%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>本地生活</td>
+      <td>71</td>
+      <td>7.4%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>笔记</td>
+      <td>53</td>
+      <td>5.5%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>商家自营</td>
+      <td>20</td>
+      <td>2.1%</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>教育</td>
+      <td>19</td>
+      <td>2.0%</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white font-weight-bold">
+                        💡 独立开发者突围案例库
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">排除大厂和企业矩阵，精选疑似个人开发者的切入点和“小而美”定位，直接抄作业。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>切入点 / 一句话定位</th>
+      <th>所属标签</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>忽然香芋</td>
+      <td>同城单身寻缘交友社区，成就天下姻缘。</td>
+      <td>婚恋</td>
+    </tr>
+    <tr>
+      <td>帅帅婚介</td>
+      <td>本地人找本地人</td>
+      <td>婚恋</td>
+    </tr>
+    <tr>
+      <td>METESP Plus</td>
+      <td>METESP移动端</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>咪可派对APP</td>
+      <td>语音开黑，情感互动，让社交更有趣</td>
+      <td>社交</td>
+    </tr>
+    <tr>
+      <td>校果儿</td>
+      <td>南财专属论坛</td>
+      <td>论坛</td>
+    </tr>
+    <tr>
+      <td>公路生活管家</td>
+      <td>舒适公路生活管家</td>
+      <td>论坛</td>
+    </tr>
+    <tr>
+      <td>万娘找对象</td>
+      <td>找对象，来万娘，一万红娘帮你忙！</td>
+      <td>婚恋</td>
+    </tr>
+    <tr>
+      <td>中乌信合</td>
+      <td>中乌信合 便利乌兹</td>
+      <td>本地生活</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white font-weight-bold">
+                        🔥 流量密码与奇葩文案大赏 (社媒素材)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">门类内情绪浓度最高、最会“整活”的文案，直接提炼为小红书/抖音吐槽盘点素材。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped border-danger">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>吸睛/奇葩文案原文</th>
+      <th>情绪标签 / 心理洞察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>丛丛脱单相亲恋爱交友约会找对象</td>
+      <td>实名制高质量靠谱相亲交友脱单平台！同城单身...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>霍邱霍论心动相亲</td>
+      <td>霍邱心动相亲网，脱单派对！真实可靠</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>侣优</td>
+      <td>严肃、靠谱的福建优质单身脱单相亲交友平台</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>兰州相亲网脱单交友</td>
+      <td>兰州相亲网，9.5万兰州同城相亲婚恋脱单平台...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>爱情幸运号</td>
+      <td>杭州相亲，杭州找对象，同城征婚，脱单，相亲...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>链缘脱单圈</td>
+      <td>只给圈子不相亲，自助脱单找链缘</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section" id="cat-效率与工具">
+        <h2 class="cat-title">📂 门类深度分析：效率与工具</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white font-weight-bold">
+                        🔍 细分赛道拥挤度 (红海/蓝海雷达)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">提取高频业务场景，识别热门竞争区与冷门潜力区。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>细分赛道关键词</th>
+      <th>产品数量</th>
+      <th>赛道拥挤度占比</th>
+      <th>独立开发产品数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>...</td>
+      <td>117</td>
+      <td>11.0%</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>AI</td>
+      <td>20</td>
+      <td>1.9%</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>打卡</td>
+      <td>15</td>
+      <td>1.4%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>水印</td>
+      <td>14</td>
+      <td>1.3%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>证件照</td>
+      <td>14</td>
+      <td>1.3%</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>签到</td>
+      <td>13</td>
+      <td>1.2%</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>扫码</td>
+      <td>9</td>
+      <td>0.8%</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>查询</td>
+      <td>9</td>
+      <td>0.8%</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-header bg-info text-white font-weight-bold">
+                        🏷️ 高频标签十字路口
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">官方标签分布，洞察该门类的主流定位与跨界打法。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>标签名称</th>
+      <th>产品数量</th>
+      <th>占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>商业服务</td>
+      <td>400</td>
+      <td>55.4%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>AI问答</td>
+      <td>35</td>
+      <td>4.8%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>教育</td>
+      <td>34</td>
+      <td>4.7%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>1万+人在用</td>
+      <td>25</td>
+      <td>3.5%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>工具</td>
+      <td>23</td>
+      <td>3.2%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>资讯</td>
+      <td>15</td>
+      <td>2.1%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>笔记</td>
+      <td>12</td>
+      <td>1.7%</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>政务</td>
+      <td>12</td>
+      <td>1.7%</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white font-weight-bold">
+                        💡 独立开发者突围案例库
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">排除大厂和企业矩阵，精选疑似个人开发者的切入点和“小而美”定位，直接抄作业。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>切入点 / 一句话定位</th>
+      <th>所属标签</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>王者荣耀微信活动</td>
+      <td>王者荣耀活动小程序</td>
+      <td>商业服务</td>
+    </tr>
+    <tr>
+      <td>分组宝</td>
+      <td>一键随机分组，分组界的大哥</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>24小时驿站管家</td>
+      <td>无人场景，扫码开门。</td>
+      <td>商业服务</td>
+    </tr>
+    <tr>
+      <td>亿小和</td>
+      <td>亿泽福寿 和合颐养</td>
+      <td>AI问答</td>
+    </tr>
+    <tr>
+      <td>雷电云手机</td>
+      <td>雷电云手机，开启云端新生活！</td>
+      <td>商业服务</td>
+    </tr>
+    <tr>
+      <td>红圣锂电管家</td>
+      <td>红圣锂电小程序</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>青啤江苏合作门店</td>
+      <td>青啤江苏合作门店</td>
+      <td>商业服务</td>
+    </tr>
+    <tr>
+      <td>银通物联CARD</td>
+      <td>银通物联一卡通系统的虚拟卡业务</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white font-weight-bold">
+                        🔥 流量密码与奇葩文案大赏 (社媒素材)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">门类内情绪浓度最高、最会“整活”的文案，直接提炼为小红书/抖音吐槽盘点素材。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped border-danger">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>吸睛/奇葩文案原文</th>
+      <th>情绪标签 / 心理洞察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Credamo见数</td>
+      <td>专业，让调研更强大！为您提供问卷设计、百万...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>记工记账</td>
+      <td>手机记工记账神器！精准记录工作与加班时长，...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+    <tr>
+      <td>问卷星</td>
+      <td>在小程序中为用户提供调查问卷、在线考试、报...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>群里有事</td>
+      <td>在群里发布通知、活动、投票、调查问卷、接龙...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>喝酒神器</td>
+      <td>划拳已经过时了，功能丰富的喝酒神器，适合聚...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+    <tr>
+      <td>晓码客</td>
+      <td>晓码客欢迎您！！</td>
+      <td>高情绪浓度</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section" id="cat-教育教学">
+        <h2 class="cat-title">📂 门类深度分析：教育教学</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white font-weight-bold">
+                        🔍 细分赛道拥挤度 (红海/蓝海雷达)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">提取高频业务场景，识别热门竞争区与冷门潜力区。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>细分赛道关键词</th>
+      <th>产品数量</th>
+      <th>赛道拥挤度占比</th>
+      <th>独立开发产品数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>...</td>
+      <td>111</td>
+      <td>11.6%</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>估分</td>
+      <td>12</td>
+      <td>1.3%</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>华图</td>
+      <td>12</td>
+      <td>1.3%</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>打卡</td>
+      <td>11</td>
+      <td>1.1%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>校园</td>
+      <td>11</td>
+      <td>1.1%</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>家校</td>
+      <td>11</td>
+      <td>1.1%</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>考试</td>
+      <td>10</td>
+      <td>1.0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>校园卡</td>
+      <td>10</td>
+      <td>1.0%</td>
+      <td>5</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-header bg-info text-white font-weight-bold">
+                        🏷️ 高频标签十字路口
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">官方标签分布，洞察该门类的主流定位与跨界打法。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>标签名称</th>
+      <th>产品数量</th>
+      <th>占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>教育</td>
+      <td>596</td>
+      <td>75.2%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>商业服务</td>
+      <td>50</td>
+      <td>6.3%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>政务</td>
+      <td>22</td>
+      <td>2.8%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>商家自营</td>
+      <td>20</td>
+      <td>2.5%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>资讯</td>
+      <td>18</td>
+      <td>2.3%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>AI问答</td>
+      <td>15</td>
+      <td>1.9%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>音像</td>
+      <td>14</td>
+      <td>1.8%</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>1万+人在用</td>
+      <td>12</td>
+      <td>1.5%</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white font-weight-bold">
+                        💡 独立开发者突围案例库
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">排除大厂和企业矩阵，精选疑似个人开发者的切入点和“小而美”定位，直接抄作业。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>切入点 / 一句话定位</th>
+      <th>所属标签</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>好课课程</td>
+      <td>好课课程旗下小程序，用户直播服务</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>同济体育刷锻</td>
+      <td>同济体育课程课外锻炼小程序</td>
+      <td>运动</td>
+    </tr>
+    <tr>
+      <td>厦大微党校</td>
+      <td>厦门大学党委党校教育培训管理系统</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>维克多英语听力</td>
+      <td>维克多听力图书配套学习</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>山东老年大学</td>
+      <td>欢迎使用山东老年大学微名片！</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>天府诵</td>
+      <td>西南区域综合类赛事活动执行</td>
+      <td>商业服务</td>
+    </tr>
+    <tr>
+      <td>智慧学友</td>
+      <td>家校社协同阅读育人共同体</td>
+      <td>教育</td>
+    </tr>
+    <tr>
+      <td>积木儿歌</td>
+      <td>SSS儿歌＋ 积木动画❤ 免费公益</td>
+      <td>教育</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white font-weight-bold">
+                        🔥 流量密码与奇葩文案大赏 (社媒素材)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">门类内情绪浓度最高、最会“整活”的文案，直接提炼为小红书/抖音吐槽盘点素材。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped border-danger">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>吸睛/奇葩文案原文</th>
+      <th>情绪标签 / 心理洞察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>小天试卷星</td>
+      <td>超好用的试卷还原神器，试卷一拍即擦，自动整...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>校宝家绑定助手</td>
+      <td>校宝家，家校沟通神器！校宝家绑定助手，用于...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+    <tr>
+      <td>社工考题宝-优社工</td>
+      <td>社工考试刷题神器，社会工作师题库、社工考试...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+    <tr>
+      <td>学科网｜试卷教案课件备课组卷</td>
+      <td>学科网提供试题、试卷、教案、课件、备课、组...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>教培海报</td>
+      <td>教育培训行业作图神器，海量教培朋友圈文案素...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+    <tr>
+      <td>正保刷题宝</td>
+      <td>为建筑从业人员打造的做题神器。可以按照专业...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section" id="cat-咨询文娱">
+        <h2 class="cat-title">📂 门类深度分析：咨询文娱</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white font-weight-bold">
+                        🔍 细分赛道拥挤度 (红海/蓝海雷达)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">提取高频业务场景，识别热门竞争区与冷门潜力区。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>细分赛道关键词</th>
+      <th>产品数量</th>
+      <th>赛道拥挤度占比</th>
+      <th>独立开发产品数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>...</td>
+      <td>134</td>
+      <td>17.7%</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>宫斗</td>
+      <td>12</td>
+      <td>1.6%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>海量</td>
+      <td>11</td>
+      <td>1.5%</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>网络小说</td>
+      <td>8</td>
+      <td>1.1%</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>来袭</td>
+      <td>8</td>
+      <td>1.1%</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>精彩</td>
+      <td>7</td>
+      <td>0.9%</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>本小</td>
+      <td>6</td>
+      <td>0.8%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>舒适</td>
+      <td>6</td>
+      <td>0.8%</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-header bg-info text-white font-weight-bold">
+                        🏷️ 高频标签十字路口
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">官方标签分布，洞察该门类的主流定位与跨界打法。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>标签名称</th>
+      <th>产品数量</th>
+      <th>占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>小说</td>
+      <td>242</td>
+      <td>38.4%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>论坛</td>
+      <td>113</td>
+      <td>17.9%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>资讯</td>
+      <td>81</td>
+      <td>12.8%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>笔记</td>
+      <td>28</td>
+      <td>4.4%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>商业服务</td>
+      <td>20</td>
+      <td>3.2%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>教育</td>
+      <td>20</td>
+      <td>3.2%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>时政</td>
+      <td>18</td>
+      <td>2.9%</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>政务</td>
+      <td>17</td>
+      <td>2.7%</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white font-weight-bold">
+                        💡 独立开发者突围案例库
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">排除大厂和企业矩阵，精选疑似个人开发者的切入点和“小而美”定位，直接抄作业。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>切入点 / 一句话定位</th>
+      <th>所属标签</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>虫拜酒评</td>
+      <td>国内遥遥领先的葡萄酒（酒评）搜索引擎。</td>
+      <td>论坛</td>
+    </tr>
+    <tr>
+      <td>素筏阅读</td>
+      <td>提供娱乐休闲视频</td>
+      <td>小说</td>
+    </tr>
+    <tr>
+      <td>我的美业文案库</td>
+      <td>美业优质文案素材，助你轻松发圈，精准获客。</td>
+      <td>资讯</td>
+    </tr>
+    <tr>
+      <td>浅墨书助</td>
+      <td>谢谢您的关注</td>
+      <td>小说</td>
+    </tr>
+    <tr>
+      <td>护卡通</td>
+      <td>重庆市公安局两卡治理小程序</td>
+      <td>政务</td>
+    </tr>
+    <tr>
+      <td>富士康工会</td>
+      <td>记录富士康人的生活</td>
+      <td>资讯</td>
+    </tr>
+    <tr>
+      <td>岚曳小读</td>
+      <td>精彩小说等你来看</td>
+      <td>小说</td>
+    </tr>
+    <tr>
+      <td>掼军圈</td>
+      <td>掼军圈，分享乐趣，传递快乐</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white font-weight-bold">
+                        🔥 流量密码与奇葩文案大赏 (社媒素材)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">门类内情绪浓度最高、最会“整活”的文案，直接提炼为小红书/抖音吐槽盘点素材。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped border-danger">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>吸睛/奇葩文案原文</th>
+      <th>情绪标签 / 心理洞察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>好看音乐相册短视频</td>
+      <td>解压神器来啦！搞笑短视频笑不停，暖心祝福图...</td>
+      <td>玩梗搞笑 / 情绪价值</td>
+    </tr>
+    <tr>
+      <td>真心祝福您</td>
+      <td>承包你的快乐与仪式感！精选搞笑短视频 + 暖...</td>
+      <td>玩梗搞笑 / 情绪价值</td>
+    </tr>
+    <tr>
+      <td>GGAC数字艺术平台</td>
+      <td>游戏美术刷图神器，圈内大佬为你点赞</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+    <tr>
+      <td>生死狙击助手</td>
+      <td>生死狙击系列游戏官方小程序，为生死狙击游戏...</td>
+      <td>高情绪浓度</td>
+    </tr>
+    <tr>
+      <td>宠物森友会PetWoods</td>
+      <td>年轻人的宠物相亲社交平台。</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+    <tr>
+      <td>壹问答</td>
+      <td>提供在线答题、在线考试、调查问卷、收集信息...</td>
+      <td>贩卖焦虑 / 痛点放大</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section" id="cat-AI服务">
+        <h2 class="cat-title">📂 门类深度分析：AI服务</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white font-weight-bold">
+                        🔍 细分赛道拥挤度 (红海/蓝海雷达)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">提取高频业务场景，识别热门竞争区与冷门潜力区。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>细分赛道关键词</th>
+      <th>产品数量</th>
+      <th>赛道拥挤度占比</th>
+      <th>独立开发产品数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AI</td>
+      <td>4</td>
+      <td>15.4%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>...</td>
+      <td>3</td>
+      <td>11.5%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>一键</td>
+      <td>2</td>
+      <td>7.7%</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>生成器</td>
+      <td>2</td>
+      <td>7.7%</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-header bg-info text-white font-weight-bold">
+                        🏷️ 高频标签十字路口
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">官方标签分布，洞察该门类的主流定位与跨界打法。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-bordered table-hover">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>标签名称</th>
+      <th>产品数量</th>
+      <th>占比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>AI问答</td>
+      <td>18</td>
+      <td>69.2%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>AI绘画</td>
+      <td>3</td>
+      <td>11.5%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>AI换脸</td>
+      <td>2</td>
+      <td>7.7%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>婚恋</td>
+      <td>1</td>
+      <td>3.8%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>短视频</td>
+      <td>1</td>
+      <td>3.8%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>问答</td>
+      <td>1</td>
+      <td>3.8%</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white font-weight-bold">
+                        💡 独立开发者突围案例库
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">排除大厂和企业矩阵，精选疑似个人开发者的切入点和“小而美”定位，直接抄作业。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>切入点 / 一句话定位</th>
+      <th>所属标签</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>秘塔AI搜索</td>
+      <td>秘塔AI搜索，没有广告，直达结果</td>
+      <td>AI问答</td>
+    </tr>
+    <tr>
+      <td>八哥伪原创</td>
+      <td>一键文案修改工具</td>
+      <td>AI问答</td>
+    </tr>
+    <tr>
+      <td>我的虚拟男友</td>
+      <td>AI陪伴机器人，AI男友，虚拟男友，智能陪伴，...</td>
+      <td>AI问答</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white font-weight-bold">
+                        🔥 流量密码与奇葩文案大赏 (社媒素材)
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">门类内情绪浓度最高、最会“整活”的文案，直接提炼为小红书/抖音吐槽盘点素材。</p>
+                        <div class="table-responsive"><table border="1" class="dataframe table table-sm table-striped border-danger">
+  <thead>
+    <tr style="text-align: right;">
+      <th>小程序名称</th>
+      <th>吸睛/奇葩文案原文</th>
+      <th>情绪标签 / 心理洞察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>好玩相册</td>
+      <td>承包你的快乐与仪式感！精选搞笑短视频 + 暖...</td>
+      <td>玩梗搞笑 / 情绪价值</td>
+    </tr>
+    <tr>
+      <td>AI写作王</td>
+      <td>AI写作首选ai写作王，万能AI写作生成神器，用...</td>
+      <td>夸张猎奇 / 神器包装</td>
+    </tr>
+  </tbody>
+</table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+            
+            <footer class="text-center mt-5 mb-4 text-muted">
+                <p>Generated by Python Analysis Pipeline | AI-Assisted Deep Market Research</p>
+            </footer>
+            
+        </main>
+    </body>
+    </html>
+    
