@@ -30,3 +30,11 @@ venv/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 截图与图片（体积大，不上传）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
